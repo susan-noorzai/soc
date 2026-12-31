@@ -7,6 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from backend.core.auth_dependencies import require_permission
+from backend.core.permissions import Permission
 from backend.schemas.security_event import (
     EventType,
     SecurityEvent,
@@ -26,7 +28,11 @@ router = APIRouter(
 DatabaseSession = Annotated[Session, Depends(get_db)]
 
 
-@router.post("", response_model=SecurityEvent)
+@router.post(
+    "",
+    response_model=SecurityEvent,
+    dependencies=[Depends(require_permission(Permission.INGEST_EVENTS))],
+)
 def ingest_event(
     event: SecurityEvent,
     session: DatabaseSession,
@@ -45,7 +51,11 @@ def ingest_event(
         ) from error
 
 
-@router.get("", response_model=list[SecurityEvent])
+@router.get(
+    "",
+    response_model=list[SecurityEvent],
+    dependencies=[Depends(require_permission(Permission.READ_EVENTS))],
+)
 def list_events(
     session: DatabaseSession,
     limit: Annotated[int, Query(ge=1, le=1000)] = 100,
@@ -74,7 +84,11 @@ def list_events(
         ) from error
 
 
-@router.get("/{event_id}", response_model=SecurityEvent)
+@router.get(
+    "/{event_id}",
+    response_model=SecurityEvent,
+    dependencies=[Depends(require_permission(Permission.READ_EVENTS))],
+)
 def get_event(
     event_id: UUID,
     session: DatabaseSession,

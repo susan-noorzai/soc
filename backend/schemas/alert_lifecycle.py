@@ -59,3 +59,29 @@ class AlertStatistics(BaseModel):
     by_status: dict[str, int]
     by_severity: dict[str, int]
     unassigned: int
+
+
+class PublicWorkflowRequest(BaseModel):
+    """Client request without caller-controlled identity."""
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid",
+    )
+
+
+class AlertStatusUpdateRequest(PublicWorkflowRequest):
+    status: AlertStatus
+    reason: str = Field(min_length=1, max_length=2000)
+
+
+class AlertAssignmentRequest(PublicWorkflowRequest):
+    assignee: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=255,
+    )
+
+
+class AlertNoteRequest(PublicWorkflowRequest):
+    content: str = Field(min_length=1, max_length=5000)

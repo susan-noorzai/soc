@@ -3,14 +3,10 @@
 from uuid import UUID, uuid4
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import delete
 
-from backend.main import app
 from database.connection import SessionLocal
 from database.repositories.security_events import SecurityEventRecord
-
-client = TestClient(app)
 
 
 @pytest.fixture
@@ -36,8 +32,8 @@ def payload():
         session.commit()
 
 
-def test_persistent_ingestion(payload):
-    response = client.post("/api/v1/events", json=payload)
+def test_persistent_ingestion(payload, admin_client):
+    response = admin_client.post("/api/v1/events", json=payload)
 
     assert response.status_code == 200
     assert response.json()["risk_score"] == 40
@@ -52,21 +48,21 @@ def test_persistent_ingestion(payload):
         assert record.risk_score == 40
 
 
-def test_event_retrieval(payload):
-    response = client.post("/api/v1/events", json=payload)
+def test_event_retrieval(payload, admin_client):
+    response = admin_client.post("/api/v1/events", json=payload)
     assert response.status_code == 200
 
-    response = client.get(f"/api/v1/events/{payload['event_id']}")
+    response = admin_client.get(f"/api/v1/events/{payload['event_id']}")
 
     assert response.status_code == 200
     assert response.json()["event_id"] == payload["event_id"]
 
 
-def test_event_filtering(payload):
-    response = client.post("/api/v1/events", json=payload)
+def test_event_filtering(payload, admin_client):
+    response = admin_client.post("/api/v1/events", json=payload)
     assert response.status_code == 200
 
-    response = client.get(
+    response = admin_client.get(
         "/api/v1/events",
         params={
             "hostname": payload["hostname"],
@@ -79,14 +75,14 @@ def test_event_filtering(payload):
     assert len(response.json()) == 1
 
 
-def test_duplicate_prevention(payload):
-    first = client.post("/api/v1/events", json=payload)
-    second = client.post("/api/v1/events", json=payload)
+def test_duplicate_prevention(payload, admin_client):
+    first = admin_client.post("/api/v1/events", json=payload)
+    second = admin_client.post("/api/v1/events", json=payload)
 
     assert first.status_code == 200
     assert second.status_code == 200
 
-    response = client.get(
+    response = admin_client.get(
         "/api/v1/events",
         params={"hostname": payload["hostname"]},
     )
@@ -95,14 +91,14 @@ def test_duplicate_prevention(payload):
     assert len(response.json()) == 1
 
 
-def test_missing_event():
-    response = client.get(f"/api/v1/events/{uuid4()}")
+def test_missing_event(viewer_client):
+    response = viewer_client.get(f"/api/v1/events/{uuid4()}")
 
     assert response.status_code == 404
 
 
-def test_invalid_pagination():
-    response = client.get(
+def test_invalid_pagination(viewer_client):
+    response = viewer_client.get(
         "/api/v1/events",
         params={"limit": 0},
     )
@@ -110,8 +106,8 @@ def test_invalid_pagination():
     assert response.status_code == 422
 
 
-def test_invalid_severity():
-    response = client.get(
+def test_invalid_severity(viewer_client):
+    response = viewer_client.get(
         "/api/v1/events",
         params={"severity": "invalid"},
     )
@@ -119,7 +115,7 @@ def test_invalid_severity():
     assert response.status_code == 422
 
 
-def test_invalid_event_id():
-    response = client.get("/api/v1/events/invalid-id")
+def test_invalid_event_id(viewer_client):
+    response = viewer_client.get("/api/v1/events/invalid-id")
 
     assert response.status_code == 422

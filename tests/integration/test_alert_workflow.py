@@ -5,16 +5,13 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import delete
 
-from backend.main import app
 from backend.schemas.security_alert import SecurityAlert
 from database.alert_models import SecurityAlertRecord
 from database.connection import SessionLocal
 from database.repositories.security_alerts import AlertRepository
 
-client = TestClient(app)
 BASE = "/api/v1/alerts"
 
 
@@ -56,19 +53,18 @@ def alert_id():
         session.commit()
 
 
-def test_initial_workflow_state(alert_id):
-    response = client.get(f"{BASE}/{alert_id}/workflow")
+def test_initial_workflow_state(analyst_client, alert_id):
+    response = analyst_client.get(f"{BASE}/{alert_id}/workflow")
 
     assert response.status_code == 200
     assert response.json()["status"] == "open"
     assert response.json()["assigned_to"] is None
 
 
-def test_status_update(alert_id):
-    response = client.patch(
+def test_status_update(analyst_client, alert_id):
+    response = analyst_client.patch(
         f"{BASE}/{alert_id}/status",
         json={
-            "actor": "analyst-1",
             "status": "investigating",
             "reason": "Investigation started",
         },
@@ -79,11 +75,10 @@ def test_status_update(alert_id):
     assert response.json()["updated_at"] is not None
 
 
-def test_invalid_status_transition(alert_id):
-    response = client.patch(
+def test_invalid_status_transition(analyst_client, alert_id):
+    response = analyst_client.patch(
         f"{BASE}/{alert_id}/status",
         json={
-            "actor": "analyst-1",
             "status": "resolved",
             "reason": "Invalid transition test",
         },
@@ -91,18 +86,17 @@ def test_invalid_status_transition(alert_id):
 
     assert response.status_code == 409
 
-    state = client.get(f"{BASE}/{alert_id}/workflow")
+    state = analyst_client.get(f"{BASE}/{alert_id}/workflow")
     assert state.json()["status"] == "open"
 
-    history = client.get(f"{BASE}/{alert_id}/history")
+    history = analyst_client.get(f"{BASE}/{alert_id}/history")
     assert history.json() == []
 
 
-def test_alert_assignment(alert_id):
-    response = client.patch(
+def test_alert_assignment(analyst_client, alert_id):
+    response = analyst_client.patch(
         f"{BASE}/{alert_id}/assignment",
         json={
-            "actor": "supervisor",
             "assignee": "analyst-1",
         },
     )
@@ -111,12 +105,11 @@ def test_alert_assignment(alert_id):
     assert response.json()["assigned_to"] == "analyst-1"
 
 
-def test_alert_reassignment(alert_id):
+def test_alert_reassignment(analyst_client, alert_id):
     for assignee in ("analyst-1", "analyst-2"):
-        response = client.patch(
+        response = analyst_client.patch(
             f"{BASE}/{alert_id}/assignment",
             json={
-                "actor": "supervisor",
                 "assignee": assignee,
             },
         )
@@ -125,19 +118,17 @@ def test_alert_reassignment(alert_id):
     assert response.json()["assigned_to"] == "analyst-2"
 
 
-def test_alert_unassignment(alert_id):
-    client.patch(
+def test_alert_unassignment(analyst_client, alert_id):
+    analyst_client.patch(
         f"{BASE}/{alert_id}/assignment",
         json={
-            "actor": "supervisor",
             "assignee": "analyst-1",
         },
     )
 
-    response = client.patch(
+    response = analyst_client.patch(
         f"{BASE}/{alert_id}/assignment",
         json={
-            "actor": "supervisor",
             "assignee": None,
         },
     )
@@ -146,49 +137,47 @@ def test_alert_unassignment(alert_id):
     assert response.json()["assigned_to"] is None
 
 
-def test_duplicate_assignment_activity(alert_id):
+def test_duplicate_assignment_activity(analyst_client, alert_id):
     payload = {
-        "actor": "supervisor",
         "assignee": "analyst-1",
     }
 
     for _ in range(2):
-        response = client.patch(
+        response = analyst_client.patch(
             f"{BASE}/{alert_id}/assignment",
             json=payload,
         )
         assert response.status_code == 200
 
-    history = client.get(f"{BASE}/{alert_id}/history")
+    history = analyst_client.get(f"{BASE}/{alert_id}/history")
 
     assert history.status_code == 200
     assert len(history.json()) == 1
 
 
-def test_investigation_note(alert_id):
-    response = client.post(
+def test_investigation_note(client_factory, alert_id):
+    analyst_client, user_id = client_factory("analyst")
+    response = analyst_client.post(
         f"{BASE}/{alert_id}/notes",
         json={
-            "actor": "analyst-1",
             "content": "Reviewed authentication evidence.",
         },
     )
 
     assert response.status_code == 201
 
-    history = client.get(f"{BASE}/{alert_id}/history")
+    history = analyst_client.get(f"{BASE}/{alert_id}/history")
 
     assert history.status_code == 200
     assert history.json()[0]["action"] == "note_added"
-    assert history.json()[0]["actor"] == "analyst-1"
+    assert history.json()[0]["actor"] == str(user_id)
     assert history.json()[0]["reason"] == ("Reviewed authentication evidence.")
 
 
-def test_persistent_workflow_state(alert_id):
-    response = client.patch(
+def test_persistent_workflow_state(analyst_client, alert_id):
+    response = analyst_client.patch(
         f"{BASE}/{alert_id}/status",
         json={
-            "actor": "analyst-1",
             "status": "investigating",
             "reason": "Persistent state test",
         },
@@ -204,18 +193,17 @@ def test_persistent_workflow_state(alert_id):
         assert record.updated_at is not None
 
 
-def test_activity_history_pagination(alert_id):
+def test_activity_history_pagination(analyst_client, alert_id):
     for index in range(3):
-        response = client.post(
+        response = analyst_client.post(
             f"{BASE}/{alert_id}/notes",
             json={
-                "actor": "analyst-1",
                 "content": f"Investigation note {index}",
             },
         )
         assert response.status_code == 201
 
-    response = client.get(
+    response = analyst_client.get(
         f"{BASE}/{alert_id}/history",
         params={"limit": 1, "offset": 1},
     )
@@ -225,8 +213,8 @@ def test_activity_history_pagination(alert_id):
     assert response.json()[0]["reason"] == ("Investigation note 1")
 
 
-def test_alert_statistics(alert_id):
-    response = client.get(f"{BASE}/statistics")
+def test_alert_statistics(analyst_client, alert_id):
+    response = analyst_client.get(f"{BASE}/statistics")
 
     assert response.status_code == 200
 
@@ -242,17 +230,17 @@ def test_alert_statistics(alert_id):
     "endpoint",
     ["workflow", "history"],
 )
-def test_missing_alert(endpoint):
-    response = client.get(f"{BASE}/{uuid4()}/{endpoint}")
+def test_missing_alert(analyst_client, endpoint):
+    response = analyst_client.get(f"{BASE}/{uuid4()}/{endpoint}")
 
     assert response.status_code == 404
 
 
-def test_invalid_actor(alert_id):
-    response = client.post(
+def test_actor_spoofing_rejected(analyst_client, alert_id):
+    response = analyst_client.post(
         f"{BASE}/{alert_id}/notes",
         json={
-            "actor": " ",
+            "actor": "forged-identity",
             "content": "Validation test",
         },
     )
@@ -260,11 +248,10 @@ def test_invalid_actor(alert_id):
     assert response.status_code == 422
 
 
-def test_empty_note(alert_id):
-    response = client.post(
+def test_empty_note(analyst_client, alert_id):
+    response = analyst_client.post(
         f"{BASE}/{alert_id}/notes",
         json={
-            "actor": "analyst-1",
             "content": " ",
         },
     )
@@ -272,8 +259,8 @@ def test_empty_note(alert_id):
     assert response.status_code == 422
 
 
-def test_invalid_history_pagination(alert_id):
-    response = client.get(
+def test_invalid_history_pagination(analyst_client, alert_id):
+    response = analyst_client.get(
         f"{BASE}/{alert_id}/history",
         params={"limit": 0},
     )
@@ -281,11 +268,10 @@ def test_invalid_history_pagination(alert_id):
     assert response.status_code == 422
 
 
-def test_unexpected_request_fields(alert_id):
-    response = client.post(
+def test_unexpected_request_fields(analyst_client, alert_id):
+    response = analyst_client.post(
         f"{BASE}/{alert_id}/notes",
         json={
-            "actor": "analyst-1",
             "content": "Validation test",
             "unexpected": True,
         },

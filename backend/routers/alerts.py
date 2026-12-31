@@ -6,6 +6,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from backend.core.auth_dependencies import require_permission
+from backend.core.permissions import Permission
 from backend.schemas.security_alert import AlertStatus, SecurityAlert
 from backend.schemas.security_event import Severity
 from database.alert_models import SecurityAlertRecord
@@ -45,7 +47,11 @@ def serialize_alert(record: SecurityAlertRecord) -> SecurityAlert:
     )
 
 
-@router.get("", response_model=list[SecurityAlert])
+@router.get(
+    "",
+    response_model=list[SecurityAlert],
+    dependencies=[Depends(require_permission(Permission.READ_ALERTS))],
+)
 def list_alerts(
     db: DatabaseSession,
     severity: Severity | None = None,
@@ -69,7 +75,11 @@ def list_alerts(
     return [serialize_alert(record) for record in records]
 
 
-@router.get("/{alert_id}", response_model=SecurityAlert)
+@router.get(
+    "/{alert_id}",
+    response_model=SecurityAlert,
+    dependencies=[Depends(require_permission(Permission.READ_ALERTS))],
+)
 def get_alert(
     alert_id: UUID,
     db: DatabaseSession,

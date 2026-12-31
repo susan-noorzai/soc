@@ -5,16 +5,12 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import delete
 
-from backend.main import app
 from backend.schemas.security_alert import SecurityAlert
 from database.alert_models import SecurityAlertRecord
 from database.connection import SessionLocal
 from database.repositories.security_alerts import AlertRepository
-
-client = TestClient(app)
 
 
 @pytest.fixture
@@ -71,20 +67,20 @@ def test_alert_persistence(alert):
         assert record.status == "open"
 
 
-def test_alert_retrieval(alert):
+def test_alert_retrieval(alert, viewer_client):
     identifier = persist(alert)
 
-    response = client.get(f"/api/v1/alerts/{identifier}")
+    response = viewer_client.get(f"/api/v1/alerts/{identifier}")
 
     assert response.status_code == 200
     assert response.json()["alert_id"] == str(identifier)
     assert response.json()["risk_score"] == 85
 
 
-def test_alert_filtering(alert):
+def test_alert_filtering(alert, viewer_client):
     persist(alert)
 
-    response = client.get(
+    response = viewer_client.get(
         "/api/v1/alerts",
         params={
             "hostname": alert.hostname,
@@ -97,7 +93,7 @@ def test_alert_filtering(alert):
     assert len(response.json()) == 1
 
 
-def test_duplicate_alert_prevention(alert):
+def test_duplicate_alert_prevention(alert, viewer_client):
     first = persist(alert)
 
     duplicate = alert.model_copy(update={"alert_id": uuid4()})
@@ -106,26 +102,27 @@ def test_duplicate_alert_prevention(alert):
 
     assert first == second
 
-    response = client.get(
+    response = viewer_client.get(
         "/api/v1/alerts",
         params={"hostname": alert.hostname},
     )
 
+    assert response.status_code == 200
     assert len(response.json()) == 1
 
 
-def test_missing_alert():
-    response = client.get(f"/api/v1/alerts/{uuid4()}")
+def test_missing_alert(viewer_client):
+    response = viewer_client.get(f"/api/v1/alerts/{uuid4()}")
     assert response.status_code == 404
 
 
-def test_invalid_alert_id():
-    response = client.get("/api/v1/alerts/invalid")
+def test_invalid_alert_id(viewer_client):
+    response = viewer_client.get("/api/v1/alerts/invalid")
     assert response.status_code == 422
 
 
-def test_invalid_alert_severity():
-    response = client.get(
+def test_invalid_alert_severity(viewer_client):
+    response = viewer_client.get(
         "/api/v1/alerts",
         params={"severity": "invalid"},
     )
@@ -133,8 +130,8 @@ def test_invalid_alert_severity():
     assert response.status_code == 422
 
 
-def test_invalid_alert_status():
-    response = client.get(
+def test_invalid_alert_status(viewer_client):
+    response = viewer_client.get(
         "/api/v1/alerts",
         params={"status": "invalid"},
     )
@@ -142,8 +139,8 @@ def test_invalid_alert_status():
     assert response.status_code == 422
 
 
-def test_invalid_alert_pagination():
-    response = client.get(
+def test_invalid_alert_pagination(viewer_client):
+    response = viewer_client.get(
         "/api/v1/alerts",
         params={"limit": 0},
     )
@@ -151,10 +148,10 @@ def test_invalid_alert_pagination():
     assert response.status_code == 422
 
 
-def test_alert_evidence_preserved(alert):
+def test_alert_evidence_preserved(alert, viewer_client):
     identifier = persist(alert)
 
-    response = client.get(f"/api/v1/alerts/{identifier}")
+    response = viewer_client.get(f"/api/v1/alerts/{identifier}")
 
     assert response.status_code == 200
     assert response.json()["evidence"] == alert.evidence

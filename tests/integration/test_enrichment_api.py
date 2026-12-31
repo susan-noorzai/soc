@@ -1,12 +1,5 @@
 """API integration tests for detection enrichment."""
 
-from fastapi.testclient import TestClient
-
-from backend.main import app
-
-client = TestClient(app)
-
-
 def create_payload():
     return {
         "source": "linux-auth",
@@ -18,8 +11,8 @@ def create_payload():
     }
 
 
-def test_api_returns_detection_evidence():
-    response = client.post(
+def test_api_returns_detection_evidence(analyst_client):
+    response = analyst_client.post(
         "/api/v1/events/analyze",
         json=create_payload(),
     )
@@ -34,7 +27,7 @@ def test_api_returns_detection_evidence():
     assert result["mitre_techniques"] == []
 
 
-def test_api_replaces_untrusted_classification():
+def test_api_replaces_untrusted_classification(analyst_client):
     payload = create_payload()
 
     payload.update(
@@ -56,7 +49,7 @@ def test_api_replaces_untrusted_classification():
         }
     )
 
-    response = client.post(
+    response = analyst_client.post(
         "/api/v1/events/analyze",
         json=payload,
     )
@@ -74,11 +67,11 @@ def test_api_replaces_untrusted_classification():
     )
 
 
-def test_api_preserves_timestamp():
+def test_api_preserves_timestamp(analyst_client):
     payload = create_payload()
     payload["timestamp"] = "2026-12-30T12:00:00-06:00"
 
-    response = client.post(
+    response = analyst_client.post(
         "/api/v1/events/analyze",
         json=payload,
     )

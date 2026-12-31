@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-30T12:00:00+0000", "event_type": "alert", "flow_id": 10001, "src_ip": "192.0.2.10", "dest_ip": "192.0.2.20", "src_port": 45000, "dest_port": 80, "proto": "TCP", "alert": {"signature_id": 9900017, "signature": "SentinelSOC synthetic network alert", "category": "Laboratory telemetry", "severity": 3}}
+{"timestamp": "2026-12-30T12:00:01+0000", "event_type": "flow", "flow_id": 10002}

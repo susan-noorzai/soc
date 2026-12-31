@@ -9,12 +9,17 @@ from sqlalchemy.orm import Session
 
 from alerts.lifecycle import InvalidAlertTransition
 from alerts.workflow import AlertNotFoundError, AlertWorkflowService
+from backend.core.auth_dependencies import CurrentUser, require_permission
+from backend.core.permissions import Permission
 from backend.schemas.alert_lifecycle import (
     AlertActivity,
     AlertAssignment,
+    AlertAssignmentRequest,
     AlertNoteCreate,
+    AlertNoteRequest,
     AlertStatistics,
     AlertStatusUpdate,
+    AlertStatusUpdateRequest,
     AlertWorkflowState,
 )
 from database.connection import get_db
@@ -47,13 +52,18 @@ def execute_workflow(operation, *args):
         ) from error
 
 
-@router.get("/statistics", response_model=AlertStatistics)
+@router.get(
+    "/statistics",
+    response_model=AlertStatistics,
+    dependencies=[Depends(require_permission(Permission.READ_STATISTICS))],
+)
 def statistics(db: DatabaseSession):
     return execute_workflow(AlertWorkflowService(db).statistics)
 
 
 @router.get(
     "/{alert_id}/workflow",
+    dependencies=[Depends(require_permission(Permission.READ_ALERTS))],
     response_model=AlertWorkflowState,
 )
 def get_workflow(alert_id: UUID, db: DatabaseSession):
@@ -65,55 +75,71 @@ def get_workflow(alert_id: UUID, db: DatabaseSession):
 
 @router.patch(
     "/{alert_id}/status",
+    dependencies=[Depends(require_permission(Permission.UPDATE_ALERTS))],
     response_model=AlertWorkflowState,
 )
 def update_status(
     alert_id: UUID,
-    request: AlertStatusUpdate,
+    request: AlertStatusUpdateRequest,
     db: DatabaseSession,
+    user: CurrentUser,
 ):
     return execute_workflow(
         AlertWorkflowService(db).update_status,
         alert_id,
-        request,
+        AlertStatusUpdate(
+            actor=str(user.user_id),
+            **request.model_dump(),
+        ),
     )
 
 
 @router.patch(
     "/{alert_id}/assignment",
+    dependencies=[Depends(require_permission(Permission.ASSIGN_ALERTS))],
     response_model=AlertWorkflowState,
 )
 def assign_alert(
     alert_id: UUID,
-    request: AlertAssignment,
+    request: AlertAssignmentRequest,
     db: DatabaseSession,
+    user: CurrentUser,
 ):
     return execute_workflow(
         AlertWorkflowService(db).assign,
         alert_id,
-        request,
+        AlertAssignment(
+            actor=str(user.user_id),
+            **request.model_dump(),
+        ),
     )
 
 
 @router.post(
     "/{alert_id}/notes",
+    dependencies=[Depends(require_permission(Permission.ADD_NOTES))],
     response_model=AlertWorkflowState,
     status_code=201,
 )
 def add_note(
     alert_id: UUID,
-    request: AlertNoteCreate,
+    request: AlertNoteRequest,
     db: DatabaseSession,
+    user: CurrentUser,
 ):
     return execute_workflow(
         AlertWorkflowService(db).add_note,
         alert_id,
-        request,
+        AlertNoteCreate(
+            actor=str(user.user_id),
+            **request.model_dump(),
+        ),
     )
 
 
 @router.get(
     "/{alert_id}/history",
+    dependencies=[Depends(require_permission(Permission.READ_ALERTS))],
     response_model=list[AlertActivity],
 )
 def get_history(

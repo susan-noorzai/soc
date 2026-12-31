@@ -2,14 +2,24 @@
 
 from alembic import context
 
+from database import threat_models  # noqa: F401
 from database.alert_models import (
     AlertActivityRecord,
     SecurityAlertRecord,
 )
+from database.audit_models import SecurityAuditRecord
+from database.collector_models import CollectorCredentialRecord
 from database.connection import Base, engine
 from database.models import SecurityEventRecord
+from database.user_models import UserRecord
 
 target_metadata = Base.metadata
+
+assert CollectorCredentialRecord.__table__.metadata is target_metadata
+
+assert SecurityAuditRecord.__table__.metadata is target_metadata
+
+assert UserRecord.__table__.metadata is target_metadata
 
 assert SecurityAlertRecord.__table__.metadata is target_metadata
 assert AlertActivityRecord.__table__.metadata is target_metadata

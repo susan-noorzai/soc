@@ -11,8 +11,8 @@ def test_health_check():
     assert response.json()["status"] == "healthy"
 
 
-def test_analyze_event():
-    response = client.post(
+def test_analyze_event(analyst_client):
+    response = analyst_client.post(
         "/api/v1/events/analyze",
         json={
             "source": "linux-auth",
@@ -26,8 +26,8 @@ def test_analyze_event():
     assert response.json()["risk_score"] == 40
 
 
-def test_invalid_event():
-    response = client.post(
+def test_invalid_event(analyst_client):
+    response = analyst_client.post(
         "/api/v1/events/analyze",
         json={"event_type": "invalid_event_type"},
     )

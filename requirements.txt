@@ -1,3 +1,4 @@
+# Web application
 fastapi
 uvicorn
 pydantic
@@ -9,6 +10,7 @@ httpx
 sqlalchemy>=2.0,<3.0
 psycopg[binary]>=3.2,<4.0
 alembic>=1.14,<2.0
-sqlalchemy
-psycopg[binary]
-alembic
+
+# Authentication and security
+PyJWT>=2.10,<3.0
+pwdlib[argon2]>=0.2,<1.0
