@@ -49,11 +49,7 @@ def test_user_creation_audit(client_factory, read_audit):
 
     finally:
         with SessionLocal() as session:
-            session.execute(
-                delete(UserRecord).where(
-                    UserRecord.user_id == user_id
-                )
-            )
+            session.execute(delete(UserRecord).where(UserRecord.user_id == user_id))
             session.commit()
 
 

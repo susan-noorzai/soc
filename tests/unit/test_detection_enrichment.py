@@ -29,28 +29,19 @@ def test_authentication_evidence():
     result = DetectionEngine().analyze(create_event())
 
     assert result.detection_evidence
-    assert (
-        "Authentication failure reported"
-        in result.detection_evidence
-    )
+    assert "Authentication failure reported" in result.detection_evidence
 
 
 def test_source_ip_evidence():
     result = DetectionEngine().analyze(create_event())
 
-    assert (
-        "Source IP: 192.0.2.25"
-        in result.detection_evidence
-    )
+    assert "Source IP: 192.0.2.25" in result.detection_evidence
 
 
 def test_username_evidence():
     result = DetectionEngine().analyze(create_event())
 
-    assert (
-        "Username: test-user"
-        in result.detection_evidence
-    )
+    assert "Username: test-user" in result.detection_evidence
 
 
 def test_single_failure_not_brute_force():
@@ -62,16 +53,11 @@ def test_single_failure_not_brute_force():
 
 
 def test_client_evidence_replaced():
-    event = create_event(
-        detection_evidence=["Untrusted client evidence"]
-    )
+    event = create_event(detection_evidence=["Untrusted client evidence"])
 
     result = DetectionEngine().analyze(event)
 
-    assert (
-        "Untrusted client evidence"
-        not in result.detection_evidence
-    )
+    assert "Untrusted client evidence" not in result.detection_evidence
 
 
 def test_client_mitre_classification_removed():
@@ -112,9 +98,7 @@ def test_event_identity_preserved():
 
 
 def test_mapper_integration():
-    result = DetectionEngine()._map_techniques(
-        ["T1110", "T1110", "T9999"]
-    )
+    result = DetectionEngine()._map_techniques(["T1110", "T1110", "T9999"])
 
     assert len(result) == 1
     assert result[0].technique_id == "T1110"
@@ -138,9 +122,7 @@ def test_all_event_types_generate_evidence(event_type):
 
 
 def test_successful_login_not_valid_accounts_attack():
-    event = create_event(
-        event_type=EventType.AUTH_SUCCESS
-    )
+    event = create_event(event_type=EventType.AUTH_SUCCESS)
 
     result = DetectionEngine().analyze(event)
 
@@ -149,9 +131,7 @@ def test_successful_login_not_valid_accounts_attack():
 
 
 def test_generic_network_alert_not_network_discovery():
-    event = create_event(
-        event_type=EventType.NETWORK_ALERT
-    )
+    event = create_event(event_type=EventType.NETWORK_ALERT)
 
     result = DetectionEngine().analyze(event)
 

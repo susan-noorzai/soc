@@ -33,29 +33,22 @@ class EventHistory:
         if end_time.utcoffset() is None:
             raise ValueError("Timestamp must be timezone-aware")
 
-        start_time = end_time - timedelta(
-            seconds=window_seconds
-        )
+        start_time = end_time - timedelta(seconds=window_seconds)
 
         statement = select(SecurityEventRecord).where(
             SecurityEventRecord.hostname == hostname,
             SecurityEventRecord.source_ip == str(source_ip),
-            SecurityEventRecord.event_type
-            == EventType.AUTH_FAILURE.value,
+            SecurityEventRecord.event_type == EventType.AUTH_FAILURE.value,
             SecurityEventRecord.timestamp >= start_time,
             SecurityEventRecord.timestamp <= end_time,
         )
 
         if username is not None:
-            statement = statement.where(
-                SecurityEventRecord.username == username
-            )
+            statement = statement.where(SecurityEventRecord.username == username)
 
         statement = statement.order_by(
             SecurityEventRecord.timestamp.asc(),
             SecurityEventRecord.event_id.asc(),
         )
 
-        return list(
-            self.session.scalars(statement).all()
-        )
+        return list(self.session.scalars(statement).all())

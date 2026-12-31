@@ -32,9 +32,7 @@ def load_threat_settings() -> ThreatSettings:
         allowed.add(address)
 
     return ThreatSettings(
-        enabled=(
-            os.getenv("SENTINELSOC_THREAT_LOOKUP_ENABLED") == "1"
-        ),
+        enabled=(os.getenv("SENTINELSOC_THREAT_LOOKUP_ENABLED") == "1"),
         allowed_ips=frozenset(allowed),
         abuseipdb_key=os.getenv("ABUSEIPDB_API_KEY", "").strip(),
         virustotal_key=os.getenv("VIRUSTOTAL_API_KEY", "").strip(),

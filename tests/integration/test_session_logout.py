@@ -39,16 +39,17 @@ def test_logout_revokes_current_token(client_factory):
 def test_logout_preserves_other_tokens(client_factory):
     client, user_id = client_factory("viewer")
 
-    second = {
-        "Authorization": f"Bearer {create_access_token(str(user_id))}"
-    }
+    second = {"Authorization": f"Bearer {create_access_token(str(user_id))}"}
 
     assert client.post("/api/v1/auth/logout").status_code == 204
 
-    assert client.get(
-        "/api/v1/auth/me",
-        headers=second,
-    ).status_code == 200
+    assert (
+        client.get(
+            "/api/v1/auth/me",
+            headers=second,
+        ).status_code
+        == 200
+    )
 
 
 def test_anonymous_logout_rejected():

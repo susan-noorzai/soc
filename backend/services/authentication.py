@@ -15,9 +15,7 @@ from backend.schemas.auth import LoginRequest, TokenResponse
 from database.repositories.users import UserRepository
 
 # Reduce timing differences between known and unknown accounts.
-DUMMY_PASSWORD_HASH = hash_password(
-    "sentinelsoc-dummy-password-not-a-credential"
-)
+DUMMY_PASSWORD_HASH = hash_password("sentinelsoc-dummy-password-not-a-credential")
 
 
 class AuthenticationError(Exception):
@@ -46,23 +44,15 @@ class AuthenticationService:
         try:
             user = self.repository.get_by_username(username)
 
-            self.attempted_user_id = (
-                user.user_id if user is not None else None
-            )
+            self.attempted_user_id = user.user_id if user is not None else None
 
             stored_hash = (
-                user.password_hash
-                if user is not None
-                else DUMMY_PASSWORD_HASH
+                user.password_hash if user is not None else DUMMY_PASSWORD_HASH
             )
 
             password_valid = verify_password(password, stored_hash)
 
-            if (
-                user is None
-                or not password_valid
-                or not user.is_active
-            ):
+            if user is None or not password_valid or not user.is_active:
                 raise AuthenticationError("Invalid credentials")
 
             token = create_access_token(

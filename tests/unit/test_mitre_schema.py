@@ -44,9 +44,7 @@ def test_default_detection_evidence():
 def test_enriched_event():
     event = create_event(
         mitre_techniques=[create_technique()],
-        detection_evidence=[
-            "Synthetic repeated authentication failures"
-        ],
+        detection_evidence=["Synthetic repeated authentication failures"],
     )
 
     assert event.mitre_techniques[0].technique_id == "T1110"
@@ -86,9 +84,7 @@ def test_independent_default_lists():
 
 
 def test_json_serialization():
-    event = create_event(
-        mitre_techniques=[create_technique()]
-    )
+    event = create_event(mitre_techniques=[create_technique()])
 
     data = event.model_dump(mode="json")
 
@@ -98,11 +94,7 @@ def test_json_serialization():
 def test_event_id_preserved():
     event = create_event()
 
-    enriched = event.model_copy(
-        update={
-            "mitre_techniques": [create_technique()]
-        }
-    )
+    enriched = event.model_copy(update={"mitre_techniques": [create_technique()]})
 
     assert enriched.event_id == event.event_id
     assert enriched.timestamp == event.timestamp

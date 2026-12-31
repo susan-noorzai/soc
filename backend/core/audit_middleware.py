@@ -64,11 +64,7 @@ def classify_outcome(action, status):
         return "success", None
 
     if status == 401:
-        reason = (
-            "invalid_credentials"
-            if action == "login"
-            else "invalid_session"
-        )
+        reason = "invalid_credentials" if action == "login" else "invalid_session"
         return "failure", reason
 
     classifications = {
@@ -101,14 +97,10 @@ def install_login_audit(app: FastAPI) -> None:
         if 300 <= response.status_code < 400:
             return response
 
-        actor = getattr(
-            request.state, "audit_actor_id", None
-        )
+        actor = getattr(request.state, "audit_actor_id", None)
 
         if action in {"login", "user_create"}:
-            target = getattr(
-                request.state, "audit_target_user_id", None
-            )
+            target = getattr(request.state, "audit_target_user_id", None)
 
         elif action in {"logout", "password_change"}:
             target = actor

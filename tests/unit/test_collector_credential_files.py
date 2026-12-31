@@ -17,15 +17,11 @@ def private_root(monkeypatch, tmp_path):
 
 
 def test_private_storage():
-    path = credential_files.write_key(
-        "test.key", "synthetic-test-material"
-    )
+    path = credential_files.write_key("test.key", "synthetic-test-material")
 
     assert stat.S_IMODE(path.stat().st_mode) == 0o600
 
-    assert credential_files.read_key("test.key") == (
-        "synthetic-test-material"
-    )
+    assert credential_files.read_key("test.key") == ("synthetic-test-material")
 
 
 def test_existing_key_not_overwritten():

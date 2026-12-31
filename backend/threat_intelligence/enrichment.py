@@ -44,11 +44,7 @@ def assess_ip(
         adjustment = max(adjustment, 15)
         evidence.append("Elevated AbuseIPDB confidence")
 
-    if (
-        virus is not None
-        and virus.status == "ok"
-        and (virus.malicious or 0) >= 3
-    ):
+    if virus is not None and virus.status == "ok" and (virus.malicious or 0) >= 3:
         adjustment = max(adjustment, 15)
         evidence.append("Multiple VirusTotal malicious assessments")
 

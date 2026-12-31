@@ -39,11 +39,7 @@ def login(
     response.headers["Cache-Control"] = "no-store"
     response.headers["Pragma"] = "no-cache"
 
-    client_ip = (
-        http_request.client.host
-        if http_request.client
-        else "unknown"
-    )
+    client_ip = http_request.client.host if http_request.client else "unknown"
 
     retry = get_login_rate_limiter(http_request).check(
         request.username,

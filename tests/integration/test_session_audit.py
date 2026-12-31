@@ -24,15 +24,11 @@ def read_audit():
         identifiers.append(identifier)
 
         with SessionLocal() as session:
-            records = AuditRepository(session).list_events(
-                request_id=identifier
-            )
+            records = AuditRepository(session).list_events(request_id=identifier)
 
             assert len(records) == 1
 
-            return AuditEventResponse.model_validate(
-                records[0]
-            )
+            return AuditEventResponse.model_validate(records[0])
 
     yield read
 
@@ -60,9 +56,7 @@ def test_logout_audit(client_factory, read_audit):
 
 
 def test_password_change_audit(client_factory, read_audit):
-    client, user_id, _, password = prepare_account(
-        client_factory, "viewer"
-    )
+    client, user_id, _, password = prepare_account(client_factory, "viewer")
 
     new = secrets.token_urlsafe(32)
 
@@ -87,9 +81,7 @@ def test_password_change_audit(client_factory, read_audit):
 
 
 def test_admin_password_reset_audit(client_factory, read_audit):
-    admin, admin_id, _, password = prepare_account(
-        client_factory, "admin"
-    )
+    admin, admin_id, _, password = prepare_account(client_factory, "admin")
 
     _, target_id = client_factory("viewer")
 

@@ -31,8 +31,7 @@ def credential():
     with SessionLocal() as session:
         session.execute(
             delete(CollectorCredentialRecord).where(
-                CollectorCredentialRecord.collector_id
-                == material.collector_id
+                CollectorCredentialRecord.collector_id == material.collector_id
             )
         )
         session.commit()
@@ -55,9 +54,7 @@ def test_credential_persistence(credential):
 
 def test_valid_credential(credential):
     with SessionLocal() as session:
-        record = CollectorCredentialService(session).authenticate(
-            credential.key
-        )
+        record = CollectorCredentialService(session).authenticate(credential.key)
 
         assert record.collector_id == credential.collector_id
 
@@ -67,9 +64,7 @@ def test_wrong_credential_rejected(credential):
 
     with SessionLocal() as session:
         with pytest.raises(CollectorCredentialError):
-            CollectorCredentialService(session).authenticate(
-                wrong.key
-            )
+            CollectorCredentialService(session).authenticate(wrong.key)
 
 
 def test_unknown_collector_rejected():
@@ -77,9 +72,7 @@ def test_unknown_collector_rejected():
 
     with SessionLocal() as session:
         with pytest.raises(CollectorCredentialError):
-            CollectorCredentialService(session).authenticate(
-                unknown.key
-            )
+            CollectorCredentialService(session).authenticate(unknown.key)
 
 
 def test_expired_credential_rejected(credential):
@@ -94,9 +87,7 @@ def test_expired_credential_rejected(credential):
 
     with SessionLocal() as session:
         with pytest.raises(CollectorCredentialError):
-            CollectorCredentialService(session).authenticate(
-                credential.key
-            )
+            CollectorCredentialService(session).authenticate(credential.key)
 
 
 def test_credential_rotation(credential):
@@ -119,9 +110,7 @@ def test_credential_rotation(credential):
 
 def test_revoked_credential_rejected(credential):
     with SessionLocal() as session:
-        CollectorCredentialService(session).revoke(
-            credential.collector_id
-        )
+        CollectorCredentialService(session).revoke(credential.collector_id)
         session.commit()
 
     with SessionLocal() as session:
@@ -132,9 +121,7 @@ def test_revoked_credential_rejected(credential):
 
     with SessionLocal() as session:
         with pytest.raises(CollectorCredentialError):
-            CollectorCredentialService(session).rotate(
-                credential.collector_id
-            )
+            CollectorCredentialService(session).rotate(credential.collector_id)
 
 
 def test_rotation_rollback(credential):

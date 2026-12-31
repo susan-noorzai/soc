@@ -28,11 +28,7 @@ def admin_credentials():
     yield username, email, password
 
     with SessionLocal() as session:
-        session.execute(
-            delete(UserRecord).where(
-                UserRecord.username == username
-            )
-        )
+        session.execute(delete(UserRecord).where(UserRecord.username == username))
         session.commit()
 
 
@@ -59,9 +55,7 @@ def test_invalid_email(email):
 
 
 def test_email_normalization():
-    assert validate_email(
-        " Admin@Example.com "
-    ) == "admin@example.com"
+    assert validate_email(" Admin@Example.com ") == "admin@example.com"
 
 
 @pytest.mark.parametrize(
@@ -78,9 +72,7 @@ def test_invalid_admin_password(admin_credentials, password):
         provision_admin(username, email, password)
 
     with SessionLocal() as session:
-        assert UserRepository(session).get_by_username(
-            username
-        ) is None
+        assert UserRepository(session).get_by_username(username) is None
 
 
 def test_admin_persistence(admin_credentials):
@@ -132,17 +124,13 @@ def test_duplicate_email(admin_credentials):
         with SessionLocal() as session:
             repository = UserRepository(session)
 
-            assert repository.get_by_username(
-                second_username
-            ) is None
+            assert repository.get_by_username(second_username) is None
 
             assert repository.get_by_email(email).user_id == user_id
 
     finally:
         with SessionLocal() as session:
             session.execute(
-                delete(UserRecord).where(
-                    UserRecord.username == second_username
-                )
+                delete(UserRecord).where(UserRecord.username == second_username)
             )
             session.commit()

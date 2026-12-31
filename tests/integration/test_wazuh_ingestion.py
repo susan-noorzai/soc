@@ -37,24 +37,19 @@ def wazuh_case():
         with SessionLocal() as session:
             session.execute(
                 delete(SecurityAlertRecord).where(
-                    SecurityAlertRecord.hostname.in_(
-                        [hostname, hostname + "-other"]
-                    )
+                    SecurityAlertRecord.hostname.in_([hostname, hostname + "-other"])
                 )
             )
 
             session.execute(
                 delete(SecurityEventRecord).where(
-                    SecurityEventRecord.hostname.in_(
-                        [hostname, hostname + "-other"]
-                    )
+                    SecurityEventRecord.hostname.in_([hostname, hostname + "-other"])
                 )
             )
 
             session.execute(
                 delete(CollectorCredentialRecord).where(
-                    CollectorCredentialRecord.collector_id
-                    == credential.collector_id
+                    CollectorCredentialRecord.collector_id == credential.collector_id
                 )
             )
 
@@ -119,9 +114,7 @@ def test_wazuh_authentication_ingestion(wazuh_case):
 
     with SessionLocal() as session:
         records = session.scalars(
-            select(SecurityEventRecord).where(
-                SecurityEventRecord.hostname == hostname
-            )
+            select(SecurityEventRecord).where(SecurityEventRecord.hostname == hostname)
         ).all()
 
         assert len(records) == 1
@@ -132,9 +125,7 @@ def test_wazuh_authentication_ingestion(wazuh_case):
 def test_wazuh_file_change_ingestion(wazuh_case):
     credential, hostname = wazuh_case
 
-    event = normalize_wazuh_event(
-        document(hostname, file_change=True)
-    )
+    event = normalize_wazuh_event(document(hostname, file_change=True))
 
     identifier = uuid5(
         credential.collector_id,
@@ -197,13 +188,9 @@ def test_wazuh_automatic_correlation(wazuh_case):
 
     with SessionLocal() as session:
         alerts = session.scalars(
-            select(SecurityAlertRecord).where(
-                SecurityAlertRecord.hostname == hostname
-            )
+            select(SecurityAlertRecord).where(SecurityAlertRecord.hostname == hostname)
         ).all()
 
         assert any(
-            alert.rule_id == "AUTH-001"
-            and alert.event_count == 5
-            for alert in alerts
+            alert.rule_id == "AUTH-001" and alert.event_count == 5 for alert in alerts
         )

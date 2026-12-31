@@ -22,24 +22,12 @@ class DetectionEngine:
     }
 
     EVIDENCE = {
-        EventType.AUTH_FAILURE: (
-            "Authentication failure reported"
-        ),
-        EventType.AUTH_SUCCESS: (
-            "Successful authentication reported"
-        ),
-        EventType.NETWORK_ALERT: (
-            "Network security alert reported"
-        ),
-        EventType.MALWARE_ALERT: (
-            "Malware alert reported"
-        ),
-        EventType.FILE_CHANGE: (
-            "File modification reported"
-        ),
-        EventType.SYSTEM_EVENT: (
-            "System activity reported"
-        ),
+        EventType.AUTH_FAILURE: ("Authentication failure reported"),
+        EventType.AUTH_SUCCESS: ("Successful authentication reported"),
+        EventType.NETWORK_ALERT: ("Network security alert reported"),
+        EventType.MALWARE_ALERT: ("Malware alert reported"),
+        EventType.FILE_CHANGE: ("File modification reported"),
+        EventType.SYSTEM_EVENT: ("System activity reported"),
     }
 
     def __init__(self):
@@ -56,10 +44,7 @@ class DetectionEngine:
                 tactic=technique.tactic,
                 url=technique.url,
             )
-            for technique in
-            self.mitre_mapper.map_confirmed_techniques(
-                technique_ids
-            )
+            for technique in self.mitre_mapper.map_confirmed_techniques(technique_ids)
         ]
 
     def analyze(
@@ -68,19 +53,13 @@ class DetectionEngine:
     ) -> SecurityEvent:
         severity, risk_score = self.RULES[event.event_type]
 
-        evidence = [
-            self.EVIDENCE[event.event_type]
-        ]
+        evidence = [self.EVIDENCE[event.event_type]]
 
         if event.source_ip is not None:
-            evidence.append(
-                f"Source IP: {event.source_ip}"
-            )
+            evidence.append(f"Source IP: {event.source_ip}")
 
         if event.username:
-            evidence.append(
-                f"Username: {event.username}"
-            )
+            evidence.append(f"Username: {event.username}")
 
         if event.event_type == EventType.AUTH_FAILURE:
             evidence.append(
@@ -98,9 +77,7 @@ class DetectionEngine:
             update={
                 "severity": severity,
                 "risk_score": risk_score,
-                "mitre_techniques": self._map_techniques(
-                    technique_ids
-                ),
+                "mitre_techniques": self._map_techniques(technique_ids),
                 "detection_evidence": evidence,
             }
         )

@@ -41,9 +41,7 @@ def test_utc_conversion():
 
 
 def test_naive_timestamp_rejected():
-    event = make_event(
-        timestamp=datetime(2026, 12, 30, 10, 0)
-    )
+    event = make_event(timestamp=datetime(2026, 12, 30, 10, 0))
     with pytest.raises(ValueError):
         EventNormalizer().normalize(event)
 

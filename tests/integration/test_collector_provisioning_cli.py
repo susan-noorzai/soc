@@ -25,27 +25,40 @@ def test_collector_cli_lifecycle(monkeypatch, tmp_path, capsys):
     name = f"cli-test-{uuid4().hex}"
 
     try:
-        assert main([
-            "issue-ssh",
-            "--name", name,
-            "--hostname", name,
-            "--key-file", "first.key",
-        ]) == 0
+        assert (
+            main(
+                [
+                    "issue-ssh",
+                    "--name",
+                    name,
+                    "--hostname",
+                    name,
+                    "--key-file",
+                    "first.key",
+                ]
+            )
+            == 0
+        )
 
         first = credential_files.read_key("first.key")
 
         assert first not in capsys.readouterr().out
 
         with SessionLocal() as session:
-            record = CollectorCredentialService(session).authenticate(
-                first
-            )
+            record = CollectorCredentialService(session).authenticate(first)
             identifier = str(record.collector_id)
 
-        assert main([
-            "rotate", identifier,
-            "--key-file", "second.key",
-        ]) == 0
+        assert (
+            main(
+                [
+                    "rotate",
+                    identifier,
+                    "--key-file",
+                    "second.key",
+                ]
+            )
+            == 0
+        )
 
         second = credential_files.read_key("second.key")
 
@@ -64,9 +77,7 @@ def test_collector_cli_lifecycle(monkeypatch, tmp_path, capsys):
 
         with SessionLocal() as session:
             with pytest.raises(CollectorCredentialError):
-                CollectorCredentialService(session).authenticate(
-                    second
-                )
+                CollectorCredentialService(session).authenticate(second)
 
     finally:
         with SessionLocal() as session:

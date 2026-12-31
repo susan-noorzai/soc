@@ -35,10 +35,7 @@ def reserve_request(provider: Provider) -> bool:
 
         now = monotonic()
 
-        if (
-            provider in _last_request
-            and now - _last_request[provider] < 20
-        ):
+        if provider in _last_request and now - _last_request[provider] < 20:
             return False
 
         if _daily_count.get(provider, 0) >= 200:
@@ -70,11 +67,7 @@ def lookup_ip(
     if cached is not None:
         return cached
 
-    key = (
-        settings.abuseipdb_key
-        if provider == "abuseipdb"
-        else settings.virustotal_key
-    )
+    key = settings.abuseipdb_key if provider == "abuseipdb" else settings.virustotal_key
 
     if not key:
         raise LookupDenied("Provider is not configured")

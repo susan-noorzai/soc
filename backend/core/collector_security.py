@@ -7,9 +7,7 @@ import secrets
 from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
-KEY_PATTERN = re.compile(
-    r"ssc1_([0-9a-f]{32})\.([A-Za-z0-9_-]{43})"
-)
+KEY_PATTERN = re.compile(r"ssc1_([0-9a-f]{32})\.([A-Za-z0-9_-]{43})")
 
 
 class CollectorCredentialError(ValueError):

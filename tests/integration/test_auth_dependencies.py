@@ -61,27 +61,21 @@ def security_context(monkeypatch):
 
     @app.get(
         "/events",
-        dependencies=[
-            Depends(require_permission(Permission.READ_EVENTS))
-        ],
+        dependencies=[Depends(require_permission(Permission.READ_EVENTS))],
     )
     def events():
         return {"authorized": True}
 
     @app.patch(
         "/alerts",
-        dependencies=[
-            Depends(require_permission(Permission.UPDATE_ALERTS))
-        ],
+        dependencies=[Depends(require_permission(Permission.UPDATE_ALERTS))],
     )
     def alerts():
         return {"authorized": True}
 
     @app.get(
         "/admin",
-        dependencies=[
-            Depends(require_permission(Permission.MANAGE_USERS))
-        ],
+        dependencies=[Depends(require_permission(Permission.MANAGE_USERS))],
     )
     def admin():
         return {"authorized": True}
@@ -143,9 +137,7 @@ def test_expired_token(security_context):
 
     settings = get_security_settings()
 
-    claims = decode_access_token(
-        create_access_token(str(user.user_id))
-    )
+    claims = decode_access_token(create_access_token(str(user.user_id)))
 
     claims["exp"] = datetime.now(UTC) - timedelta(minutes=1)
 
@@ -236,23 +228,17 @@ def test_role_change_enforced(security_context):
 
     user.role = "admin"
 
-    assert client.get(
-        "/admin", headers=headers
-    ).status_code == 200
+    assert client.get("/admin", headers=headers).status_code == 200
 
     user.role = "viewer"
 
-    assert client.get(
-        "/admin", headers=headers
-    ).status_code == 403
+    assert client.get("/admin", headers=headers).status_code == 403
 
 
 def test_database_unavailable(security_context):
     client, session, _, headers = security_context
 
-    session.get.side_effect = SQLAlchemyError(
-        "Simulated database failure"
-    )
+    session.get.side_effect = SQLAlchemyError("Simulated database failure")
 
     response = client.get("/identity", headers=headers)
 

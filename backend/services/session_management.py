@@ -76,23 +76,18 @@ class SessionManagementService:
         with self.transaction(claims) as user:
             self.session.execute(
                 delete(RevokedAccessToken).where(
-                    RevokedAccessToken.expires_at
-                    <= datetime.now(UTC)
+                    RevokedAccessToken.expires_at <= datetime.now(UTC)
                 )
             )
 
             statement = insert(RevokedAccessToken).values(
                 token_id=UUID(claims["jti"]),
                 user_id=user.user_id,
-                expires_at=datetime.fromtimestamp(
-                    claims["exp"], UTC
-                ),
+                expires_at=datetime.fromtimestamp(claims["exp"], UTC),
             )
 
             self.session.execute(
-                statement.on_conflict_do_nothing(
-                    index_elements=["token_id"]
-                )
+                statement.on_conflict_do_nothing(index_elements=["token_id"])
             )
 
     def change_password(self, claims, request):

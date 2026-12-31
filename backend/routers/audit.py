@@ -21,11 +21,7 @@ from database.repositories.security_audit import AuditRepository
 router = APIRouter(
     prefix="/api/v1/audit",
     tags=["Security Audit"],
-    dependencies=[
-        Depends(
-            require_permission(Permission.READ_AUDIT_LOGS)
-        )
-    ],
+    dependencies=[Depends(require_permission(Permission.READ_AUDIT_LOGS))],
 )
 
 
@@ -49,10 +45,7 @@ def list_audit_events(
             offset=offset,
         )
 
-        return [
-            AuditEventResponse.model_validate(record)
-            for record in records
-        ]
+        return [AuditEventResponse.model_validate(record) for record in records]
 
     except SQLAlchemyError:
         raise HTTPException(

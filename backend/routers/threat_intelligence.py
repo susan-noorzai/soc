@@ -34,9 +34,7 @@ router = APIRouter(
 
 reader = Depends(require_permission(Permission.READ_THREAT_INTEL))
 manager = Depends(require_permission(Permission.MANAGE_THREAT_INTEL))
-lookup_permission = Depends(
-    require_permission(Permission.LOOKUP_THREAT_INTEL)
-)
+lookup_permission = Depends(require_permission(Permission.LOOKUP_THREAT_INTEL))
 
 
 def public_ip(value: str) -> str:
@@ -61,8 +59,7 @@ def get_reputation(ip: str, db: DatabaseSession):
         "abuseipdb": read_cache(db, "abuseipdb", address),
         "virustotal": read_cache(db, "virustotal", address),
         "indicator": (
-            IndicatorView.model_validate(indicator)
-            if indicator is not None else None
+            IndicatorView.model_validate(indicator) if indicator is not None else None
         ),
     }
 
@@ -146,7 +143,8 @@ def get_event_enrichment(
     required = {"event_id", "source_ip", "risk_score"}
 
     tables = [
-        table for table in Base.metadata.tables.values()
+        table
+        for table in Base.metadata.tables.values()
         if required <= set(table.c.keys())
     ]
 
@@ -159,8 +157,9 @@ def get_event_enrichment(
     table = tables[0]
 
     row = db.execute(
-        select(table.c.source_ip, table.c.risk_score)
-        .where(table.c.event_id == event_id)
+        select(table.c.source_ip, table.c.risk_score).where(
+            table.c.event_id == event_id
+        )
     ).one_or_none()
 
     if row is None:

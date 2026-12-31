@@ -35,21 +35,15 @@ def test_private_ip_rejected(admin_client):
 
 
 def test_analyst_lookup_denied(analyst_client):
-    response = analyst_client.post(
-        f"{BASE}/ip/8.8.8.8/lookup/abuseipdb"
-    )
+    response = analyst_client.post(f"{BASE}/ip/8.8.8.8/lookup/abuseipdb")
 
     assert response.status_code == 403
 
 
 def test_disabled_lookup(admin_client, monkeypatch):
-    monkeypatch.setenv(
-        "SENTINELSOC_THREAT_LOOKUP_ENABLED", "0"
-    )
+    monkeypatch.setenv("SENTINELSOC_THREAT_LOOKUP_ENABLED", "0")
 
-    response = admin_client.post(
-        f"{BASE}/ip/8.8.8.8/lookup/abuseipdb"
-    )
+    response = admin_client.post(f"{BASE}/ip/8.8.8.8/lookup/abuseipdb")
 
     assert response.status_code == 403
 

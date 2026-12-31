@@ -26,9 +26,7 @@ def test_stable_event_id():
 
 
 def test_timestamp_required():
-    assert prepare_event(
-        "Failed publickey for test-user from 192.0.2.25"
-    ) is None
+    assert prepare_event("Failed publickey for test-user from 192.0.2.25") is None
 
 
 def test_authenticated_transport():
@@ -46,9 +44,7 @@ def test_authenticated_transport():
             },
         )
 
-    with httpx.Client(
-        transport=httpx.MockTransport(handler)
-    ) as client:
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         result = submit_event(
             client,
             prepare_event(LOG),
@@ -77,9 +73,7 @@ def test_retry_preserves_event_identity():
             },
         )
 
-    with httpx.Client(
-        transport=httpx.MockTransport(handler)
-    ) as client:
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         result = submit_event(
             client,
             prepare_event(LOG),
@@ -99,9 +93,7 @@ def test_unauthorized_request_not_retried():
         calls.append(request)
         return httpx.Response(401)
 
-    with httpx.Client(
-        transport=httpx.MockTransport(handler)
-    ) as client:
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(SubmissionError):
             submit_event(
                 client,

@@ -109,15 +109,9 @@ class CollectorCredentialService:
     def authenticate(self, key: str):
         identifier = parse_collector_key(key)
 
-        record = self.repository.get_for_authentication(
-            identifier
-        )
+        record = self.repository.get_for_authentication(identifier)
 
-        expected = (
-            record.key_digest
-            if record is not None
-            else "0" * 64
-        )
+        expected = record.key_digest if record is not None else "0" * 64
 
         valid = verify_collector_key(key, expected)
 
@@ -127,9 +121,7 @@ class CollectorCredentialService:
             or record.revoked_at is not None
             or record.expires_at <= datetime.now(UTC)
         ):
-            raise CollectorCredentialError(
-                "Invalid collector credential"
-            )
+            raise CollectorCredentialError("Invalid collector credential")
 
         return record
 
@@ -143,9 +135,7 @@ class CollectorCredentialService:
         record = self.repository.get_for_update(collector_id)
 
         if record is None or record.revoked_at is not None:
-            raise CollectorCredentialError(
-                "Collector unavailable for rotation"
-            )
+            raise CollectorCredentialError("Collector unavailable for rotation")
 
         material = generate_collector_key(collector_id)
 

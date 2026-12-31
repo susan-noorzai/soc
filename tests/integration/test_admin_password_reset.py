@@ -23,12 +23,8 @@ def prepare_account(client_factory, role):
 
 
 def test_admin_password_reset(client_factory):
-    admin, _, _, admin_password = prepare_account(
-        client_factory, "admin"
-    )
-    target, target_id, username, old = prepare_account(
-        client_factory, "viewer"
-    )
+    admin, _, _, admin_password = prepare_account(client_factory, "admin")
+    target, target_id, username, old = prepare_account(client_factory, "viewer")
 
     new = secrets.token_urlsafe(32)
 
@@ -91,9 +87,7 @@ def test_non_admin_reset_rejected(client_factory, role):
 
 
 def test_admin_self_reset_rejected(client_factory):
-    admin, user_id, _, password = prepare_account(
-        client_factory, "admin"
-    )
+    admin, user_id, _, password = prepare_account(client_factory, "admin")
 
     response = admin.post(
         f"/api/v1/users/{user_id}/password/reset",

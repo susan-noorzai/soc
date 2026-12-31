@@ -19,9 +19,7 @@ class CorrelationConfig:
     def __post_init__(self):
         for name, value in vars(self).items():
             if type(value) is not int or value <= 0:
-                raise ValueError(
-                    f"{name} must be a positive integer"
-                )
+                raise ValueError(f"{name} must be a positive integer")
 
 
 DEFAULT_CORRELATION_CONFIG = CorrelationConfig()

@@ -16,9 +16,7 @@ def validate_username(username: str) -> str:
     username = username.strip().lower()
 
     if not re.fullmatch(r"[a-z0-9][a-z0-9_.-]{2,99}", username):
-        raise ValueError(
-            "Username must contain 3 to 100 valid characters."
-        )
+        raise ValueError("Username must contain 3 to 100 valid characters.")
 
     return username
 
@@ -26,9 +24,7 @@ def validate_username(username: str) -> str:
 def validate_email(email: str) -> str:
     email = email.strip().lower()
 
-    if len(email) > 255 or not re.fullmatch(
-        r"[^@\s]+@[^@\s]+\.[^@\s]+", email
-    ):
+    if len(email) > 255 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         raise ValueError("Invalid email address.")
 
     return email
@@ -44,10 +40,7 @@ def provision_admin(
     username = validate_username(username)
     email = validate_email(email)
     if not 15 <= len(password) <= 128:
-        raise ValueError(
-            "Administrator password must contain "
-            "15 to 128 characters."
-        )
+        raise ValueError("Administrator password must contain 15 to 128 characters.")
 
     password_hash = hash_password(password)
 
@@ -105,8 +98,7 @@ def main() -> int:
 
         if not 15 <= len(password) <= 128:
             raise ValueError(
-                "Administrator password must contain "
-                "15 to 128 characters."
+                "Administrator password must contain 15 to 128 characters."
             )
 
         user_id = provision_admin(

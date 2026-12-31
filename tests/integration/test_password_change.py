@@ -44,9 +44,7 @@ def test_password_change_revokes_all_sessions(account):
     assert second_login.status_code == 200
 
     second_headers = {
-        "Authorization": (
-            f"Bearer {second_login.json()['access_token']}"
-        )
+        "Authorization": (f"Bearer {second_login.json()['access_token']}")
     }
 
     new = secrets.token_urlsafe(32)
@@ -62,9 +60,7 @@ def test_password_change_revokes_all_sessions(account):
     assert response.status_code == 204
     assert client.get(ME).status_code == 401
 
-    assert client.get(
-        ME, headers=second_headers
-    ).status_code == 401
+    assert client.get(ME, headers=second_headers).status_code == 401
 
     assert login(client, username, password).status_code == 401
     assert login(client, username, new).status_code == 200

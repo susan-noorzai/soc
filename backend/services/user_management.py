@@ -105,9 +105,7 @@ class UserManagementService:
             and user.is_active
             and self.repository.count_active_admins() <= 1
         ):
-            raise UserConflictError(
-                "Cannot remove the last active administrator"
-            )
+            raise UserConflictError("Cannot remove the last active administrator")
 
     def list_users(
         self,
@@ -124,10 +122,7 @@ class UserManagementService:
         )
 
         return UserListResponse(
-            items=[
-                ManagedUserResponse.model_validate(user)
-                for user in users
-            ],
+            items=[ManagedUserResponse.model_validate(user) for user in users],
             total=self.repository.count_users(),
             limit=limit,
             offset=offset,
@@ -140,9 +135,7 @@ class UserManagementService:
     ) -> ManagedUserResponse:
         self._require_admin(actor_id)
 
-        return ManagedUserResponse.model_validate(
-            self._get_user(user_id)
-        )
+        return ManagedUserResponse.model_validate(self._get_user(user_id))
 
     def create_user(
         self,
@@ -150,26 +143,16 @@ class UserManagementService:
         request: UserCreateRequest,
     ) -> ManagedUserResponse:
         with self._transaction(actor_id):
-            if self.repository.get_by_username(
-                request.username
-            ) is not None:
-                raise UserConflictError(
-                    "Username already exists"
-                )
+            if self.repository.get_by_username(request.username) is not None:
+                raise UserConflictError("Username already exists")
 
-            if self.repository.get_by_email(
-                request.email
-            ) is not None:
-                raise UserConflictError(
-                    "Email already exists"
-                )
+            if self.repository.get_by_email(request.email) is not None:
+                raise UserConflictError("Email already exists")
 
             user = self.repository.create(
                 username=request.username,
                 email=request.email,
-                password_hash=hash_password(
-                    request.password.get_secret_value()
-                ),
+                password_hash=hash_password(request.password.get_secret_value()),
                 role=request.role.value,
             )
 

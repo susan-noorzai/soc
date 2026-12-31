@@ -23,10 +23,7 @@ def normalize_file_change(data: dict) -> SecurityEvent | None:
 
     path = data["file"]["path"]
 
-    if not (
-        PurePosixPath(path).is_absolute()
-        or PureWindowsPath(path).is_absolute()
-    ):
+    if not (PurePosixPath(path).is_absolute() or PureWindowsPath(path).is_absolute()):
         raise ValueError("Absolute file path required")
 
     timestamp_value = event.get("created") or event.get("start")
@@ -34,9 +31,7 @@ def normalize_file_change(data: dict) -> SecurityEvent | None:
     if timestamp_value is None:
         timestamp_value = data["@timestamp"]
 
-    timestamp = datetime.fromisoformat(
-        timestamp_value.replace("Z", "+00:00")
-    )
+    timestamp = datetime.fromisoformat(timestamp_value.replace("Z", "+00:00"))
 
     if timestamp.tzinfo is None:
         raise ValueError("Timezone required")
@@ -65,9 +60,7 @@ def normalize_wazuh_event(document: dict) -> SecurityEvent | None:
     if not isinstance(index, str):
         raise ValueError("Missing Wazuh index")
 
-    if not index.removeprefix(".ds-").startswith(
-        "wazuh-events-v5-"
-    ):
+    if not index.removeprefix(".ds-").startswith("wazuh-events-v5-"):
         return None
 
     try:
@@ -103,9 +96,7 @@ def normalize_wazuh_event(document: dict) -> SecurityEvent | None:
         hostname = wazuh["agent"]["name"].strip().lower()
 
         timestamp = datetime.fromisoformat(
-            event.get("start", data["@timestamp"]).replace(
-                "Z", "+00:00"
-            )
+            event.get("start", data["@timestamp"]).replace("Z", "+00:00")
         )
 
         if timestamp.tzinfo is None:

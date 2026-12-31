@@ -7,10 +7,7 @@ import pytest
 from collectors.wazuh_collector import iter_events, main
 
 FIXTURE = (
-    Path(__file__).resolve().parents[1]
-    / "fixtures"
-    / "wazuh"
-    / "sample_events.jsonl"
+    Path(__file__).resolve().parents[1] / "fixtures" / "wazuh" / "sample_events.jsonl"
 )
 
 
@@ -28,9 +25,7 @@ def test_replay_stable_identity():
     first = list(iter_events(FIXTURE))
     second = list(iter_events(FIXTURE))
 
-    assert [event.event_id for event in first] == [
-        event.event_id for event in second
-    ]
+    assert [event.event_id for event in first] == [event.event_id for event in second]
 
 
 def test_dry_run_requires_no_key(monkeypatch):

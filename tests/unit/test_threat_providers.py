@@ -23,9 +23,7 @@ def test_abuseipdb_lookup():
         )
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-        result = query_provider(
-            client, "abuseipdb", "8.8.8.8", "test-only-key"
-        )
+        result = query_provider(client, "abuseipdb", "8.8.8.8", "test-only-key")
 
     assert result.status == "ok"
     assert result.abuse_score == 85
@@ -53,9 +51,7 @@ def test_virustotal_lookup():
         )
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-        result = query_provider(
-            client, "virustotal", "8.8.8.8", "test-only-key"
-        )
+        result = query_provider(client, "virustotal", "8.8.8.8", "test-only-key")
 
     assert result.status == "ok"
     assert result.malicious == 4
@@ -76,9 +72,7 @@ def test_provider_errors(code, status):
         return httpx.Response(code)
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-        result = query_provider(
-            client, "abuseipdb", "8.8.8.8", "test-only-key"
-        )
+        result = query_provider(client, "abuseipdb", "8.8.8.8", "test-only-key")
 
     assert result.status == status
 
@@ -89,9 +83,7 @@ def test_invalid_ip_never_submitted():
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         with pytest.raises(ValueError):
-            query_provider(
-                client, "abuseipdb", "127.0.0.1", "test-only-key"
-            )
+            query_provider(client, "abuseipdb", "127.0.0.1", "test-only-key")
 
 
 def test_malformed_response():
@@ -99,8 +91,6 @@ def test_malformed_response():
         return httpx.Response(200, json={"unexpected": True})
 
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
-        result = query_provider(
-            client, "abuseipdb", "8.8.8.8", "test-only-key"
-        )
+        result = query_provider(client, "abuseipdb", "8.8.8.8", "test-only-key")
 
     assert result.status == "unavailable"

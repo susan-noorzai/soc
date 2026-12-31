@@ -23,9 +23,7 @@ def normalize_suricata_event(
     try:
         hostname = hostname.strip().lower()
 
-        timestamp = datetime.fromisoformat(
-            document["timestamp"]
-        )
+        timestamp = datetime.fromisoformat(document["timestamp"])
 
         if timestamp.tzinfo is None:
             raise ValueError("Timezone required")

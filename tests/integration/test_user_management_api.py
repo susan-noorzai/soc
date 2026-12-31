@@ -60,9 +60,7 @@ def accounts():
         with SessionLocal() as session:
             for identifier in created_ids:
                 session.execute(
-                    delete(UserRecord).where(
-                        UserRecord.user_id == identifier
-                    )
+                    delete(UserRecord).where(UserRecord.user_id == identifier)
                 )
             session.commit()
 
@@ -78,11 +76,7 @@ def authenticate(client, account):
 
     assert response.status_code == 200
 
-    return {
-        "Authorization": (
-            f"Bearer {response.json()['access_token']}"
-        )
-    }
+    return {"Authorization": (f"Bearer {response.json()['access_token']}")}
 
 
 def new_user_payload():
@@ -118,12 +112,8 @@ def test_unauthenticated_access(client, accounts):
     create, _ = accounts
     target = create()
 
-    for method, path, payload in operations(
-        target["user_id"]
-    ):
-        response = client.request(
-            method, path, json=payload
-        )
+    for method, path, payload in operations(target["user_id"]):
+        response = client.request(method, path, json=payload)
         assert response.status_code == 401
 
 
@@ -135,9 +125,7 @@ def test_non_admin_access(client, accounts, role):
     target = create()
     headers = authenticate(client, actor)
 
-    for method, path, payload in operations(
-        target["user_id"]
-    ):
+    for method, path, payload in operations(target["user_id"]):
         response = client.request(
             method,
             path,
@@ -147,9 +135,7 @@ def test_non_admin_access(client, accounts, role):
         assert response.status_code == 403
 
     with SessionLocal() as session:
-        user = session.get(
-            UserRecord, target["user_id"]
-        )
+        user = session.get(UserRecord, target["user_id"])
         assert user.role == "viewer"
         assert user.is_active is True
 
@@ -184,9 +170,7 @@ def test_admin_can_create_user(client, accounts):
     headers = authenticate(client, create("admin"))
     payload = new_user_payload()
 
-    response = client.post(
-        BASE, json=payload, headers=headers
-    )
+    response = client.post(BASE, json=payload, headers=headers)
 
     assert response.status_code == 201
 
@@ -205,9 +189,7 @@ def test_admin_can_create_user(client, accounts):
     assert payload["password"] not in response.text
 
     with SessionLocal() as session:
-        user = session.get(
-            UserRecord, UUID(identifier)
-        )
+        user = session.get(UserRecord, UUID(identifier))
         assert user is not None
         assert user.password_hash.startswith("$argon2id$")
         assert user.password_hash != payload["password"]
@@ -248,9 +230,7 @@ def test_duplicate_username(client, accounts):
     payload = new_user_payload()
     payload["username"] = target["username"]
 
-    response = client.post(
-        BASE, json=payload, headers=headers
-    )
+    response = client.post(BASE, json=payload, headers=headers)
 
     assert response.status_code == 409
 
@@ -270,9 +250,7 @@ def test_admin_can_update_role(client, accounts):
     assert response.json()["role"] == "analyst"
 
     with SessionLocal() as session:
-        user = session.get(
-            UserRecord, target["user_id"]
-        )
+        user = session.get(UserRecord, target["user_id"])
         assert user.role == "analyst"
 
 
@@ -339,9 +317,7 @@ def test_invalid_pagination(client, accounts, params):
     create, _ = accounts
     headers = authenticate(client, create("admin"))
 
-    response = client.get(
-        BASE, params=params, headers=headers
-    )
+    response = client.get(BASE, params=params, headers=headers)
 
     assert response.status_code == 422
 
@@ -377,8 +353,6 @@ def test_role_payload_injection(client, accounts):
     assert response.status_code == 422
 
     with SessionLocal() as session:
-        user = session.get(
-            UserRecord, target["user_id"]
-        )
+        user = session.get(UserRecord, target["user_id"])
         assert user.role == "viewer"
         assert user.is_active is True

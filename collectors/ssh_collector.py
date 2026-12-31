@@ -57,9 +57,7 @@ def extract_timestamp(line: str) -> str | None:
         return None
 
     try:
-        timestamp = datetime.fromisoformat(
-            parts[0].replace("Z", "+00:00")
-        )
+        timestamp = datetime.fromisoformat(parts[0].replace("Z", "+00:00"))
     except ValueError:
         return None
 
@@ -129,12 +127,14 @@ def collect(
     if not once:
         command.append("--follow")
 
-    command.extend([
-        "--tail",
-        str(tail),
-        "--timestamps",
-        CONTAINER,
-    ])
+    command.extend(
+        [
+            "--tail",
+            str(tail),
+            "--timestamps",
+            CONTAINER,
+        ]
+    )
 
     accepted = 0
 
@@ -163,9 +163,7 @@ def collect(
                         continue
 
                     try:
-                        identifier = submit_event(
-                            client, event, key
-                        )
+                        identifier = submit_event(client, event, key)
 
                         accepted += 1
 
@@ -205,9 +203,7 @@ def collect(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="SentinelSOC SSH collector"
-    )
+    parser = argparse.ArgumentParser(description="SentinelSOC SSH collector")
 
     parser.add_argument(
         "--key-file",

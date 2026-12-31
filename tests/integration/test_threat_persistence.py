@@ -25,9 +25,7 @@ def test_cache_upsert():
 
         write_cache(session, result)
 
-        cached = read_cache(
-            session, "abuseipdb", "8.8.8.8"
-        )
+        cached = read_cache(session, "abuseipdb", "8.8.8.8")
 
         assert cached == result
 

@@ -1,5 +1,6 @@
 """API integration tests for detection enrichment."""
 
+
 def create_payload():
     return {
         "source": "linux-auth",
@@ -40,10 +41,7 @@ def test_api_replaces_untrusted_classification(analyst_client):
                     "technique_id": "T1110",
                     "name": "Brute Force",
                     "tactic": "Credential Access",
-                    "url": (
-                        "https://attack.mitre.org/"
-                        "techniques/T1110/"
-                    ),
+                    "url": ("https://attack.mitre.org/techniques/T1110/"),
                 }
             ],
         }
@@ -61,10 +59,7 @@ def test_api_replaces_untrusted_classification(analyst_client):
     assert result["risk_score"] == 40
     assert result["severity"] == "medium"
     assert result["mitre_techniques"] == []
-    assert (
-        "Untrusted evidence"
-        not in result["detection_evidence"]
-    )
+    assert "Untrusted evidence" not in result["detection_evidence"]
 
 
 def test_api_preserves_timestamp(analyst_client):
@@ -77,6 +72,4 @@ def test_api_preserves_timestamp(analyst_client):
     )
 
     assert response.status_code == 200
-    assert response.json()["timestamp"] == (
-        "2026-12-30T18:00:00Z"
-    )
+    assert response.json()["timestamp"] == ("2026-12-30T18:00:00Z")

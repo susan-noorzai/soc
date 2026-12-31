@@ -32,9 +32,7 @@ def accounts():
                     user_id=identifier,
                     username=f"um-test-{identifier.hex}",
                     email=f"{identifier.hex}@example.invalid",
-                    password_hash=hash_password(
-                        secrets.token_urlsafe(32)
-                    ),
+                    password_hash=hash_password(secrets.token_urlsafe(32)),
                     role=role,
                     is_active=active,
                 )
@@ -51,9 +49,7 @@ def accounts():
         with SessionLocal() as session:
             for identifier in created_ids:
                 session.execute(
-                    delete(UserRecord).where(
-                        UserRecord.user_id == identifier
-                    )
+                    delete(UserRecord).where(UserRecord.user_id == identifier)
                 )
             session.commit()
 
@@ -83,9 +79,7 @@ def make_request(role=Role.VIEWER):
         ("admin", False),
     ],
 )
-def test_unauthorized_user_management(
-    service, accounts, role, active
-):
+def test_unauthorized_user_management(service, accounts, role, active):
     create, _ = accounts
     actor = create(role, active)
     target = create()
@@ -94,12 +88,8 @@ def test_unauthorized_user_management(
         lambda: service.list_users(actor),
         lambda: service.get_user(actor, target),
         lambda: service.create_user(actor, make_request()),
-        lambda: service.update_role(
-            actor, target, Role.ADMIN
-        ),
-        lambda: service.update_status(
-            actor, target, False
-        ),
+        lambda: service.update_role(actor, target, Role.ADMIN),
+        lambda: service.update_status(actor, target, False),
     ]
 
     for operation in operations:
@@ -152,9 +142,7 @@ def test_unknown_target(service, accounts):
     "role",
     [Role.ADMIN, Role.ANALYST, Role.VIEWER],
 )
-def test_create_persistent_user(
-    service, accounts, role
-):
+def test_create_persistent_user(service, accounts, role):
     create, created_ids = accounts
     admin = create("admin")
     request = make_request(role)
@@ -198,9 +186,7 @@ def test_duplicate_username(service, accounts):
     result = service.create_user(admin, request)
     created_ids.append(result.user_id)
 
-    duplicate = make_request().model_copy(
-        update={"username": request.username}
-    )
+    duplicate = make_request().model_copy(update={"username": request.username})
 
     with pytest.raises(
         UserConflictError,
@@ -217,9 +203,7 @@ def test_duplicate_email(service, accounts):
     result = service.create_user(admin, request)
     created_ids.append(result.user_id)
 
-    duplicate = make_request().model_copy(
-        update={"email": request.email}
-    )
+    duplicate = make_request().model_copy(update={"email": request.email})
 
     with pytest.raises(
         UserConflictError,
@@ -233,16 +217,12 @@ def test_role_update(service, accounts):
     admin = create("admin")
     target = create()
 
-    result = service.update_role(
-        admin, target, Role.ANALYST
-    )
+    result = service.update_role(admin, target, Role.ANALYST)
 
     assert result.role == Role.ANALYST
 
     with SessionLocal() as session:
-        assert session.get(
-            UserRecord, target
-        ).role == "analyst"
+        assert session.get(UserRecord, target).role == "analyst"
 
 
 def test_deactivate_and_reactivate(service, accounts):
@@ -250,27 +230,19 @@ def test_deactivate_and_reactivate(service, accounts):
     admin = create("admin")
     target = create()
 
-    result = service.update_status(
-        admin, target, False
-    )
+    result = service.update_status(admin, target, False)
 
     assert result.is_active is False
 
     with SessionLocal() as session:
-        assert session.get(
-            UserRecord, target
-        ).is_active is False
+        assert session.get(UserRecord, target).is_active is False
 
-    result = service.update_status(
-        admin, target, True
-    )
+    result = service.update_status(admin, target, True)
 
     assert result.is_active is True
 
     with SessionLocal() as session:
-        assert session.get(
-            UserRecord, target
-        ).is_active is True
+        assert session.get(UserRecord, target).is_active is True
 
 
 def test_admin_cannot_demote_self(service, accounts):
@@ -278,13 +250,9 @@ def test_admin_cannot_demote_self(service, accounts):
     admin = create("admin")
 
     with pytest.raises(UserConflictError):
-        service.update_role(
-            admin, admin, Role.VIEWER
-        )
+        service.update_role(admin, admin, Role.VIEWER)
 
-    assert service.get_user(
-        admin, admin
-    ).role == Role.ADMIN
+    assert service.get_user(admin, admin).role == Role.ADMIN
 
 
 def test_admin_cannot_deactivate_self(service, accounts):
@@ -292,22 +260,16 @@ def test_admin_cannot_deactivate_self(service, accounts):
     admin = create("admin")
 
     with pytest.raises(UserConflictError):
-        service.update_status(
-            admin, admin, False
-        )
+        service.update_status(admin, admin, False)
 
-    assert service.get_user(
-        admin, admin
-    ).is_active is True
+    assert service.get_user(admin, admin).is_active is True
 
 
 @pytest.mark.parametrize(
     "limit, offset",
     [(0, 0), (101, 0), (10, -1)],
 )
-def test_invalid_pagination(
-    service, accounts, limit, offset
-):
+def test_invalid_pagination(service, accounts, limit, offset):
     create, _ = accounts
     admin = create("admin")
 
@@ -325,12 +287,8 @@ def test_transaction_recovery(service, accounts):
     target = create()
 
     with pytest.raises(UserNotFoundError):
-        service.update_role(
-            admin, uuid4(), Role.ANALYST
-        )
+        service.update_role(admin, uuid4(), Role.ANALYST)
 
-    result = service.update_role(
-        admin, target, Role.ANALYST
-    )
+    result = service.update_role(admin, target, Role.ANALYST)
 
     assert result.role == Role.ANALYST

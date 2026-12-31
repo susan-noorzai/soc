@@ -106,9 +106,7 @@ def test_audit_transaction_rollback(request_id):
         session.rollback()
 
     with SessionLocal() as session:
-        records = AuditRepository(session).list_events(
-            request_id=request_id
-        )
+        records = AuditRepository(session).list_events(request_id=request_id)
 
         assert records == []
 

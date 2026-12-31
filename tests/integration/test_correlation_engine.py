@@ -46,8 +46,7 @@ def create_event(
     seconds_ago=0,
 ):
     event = SecurityEvent(
-        timestamp=datetime.now(timezone.utc)
-        - timedelta(seconds=seconds_ago),
+        timestamp=datetime.now(timezone.utc) - timedelta(seconds=seconds_ago),
         source="linux-auth",
         hostname=hostname,
         event_type=event_type,
@@ -63,11 +62,7 @@ def create_event(
         hostname=event.hostname,
         event_type=event.event_type.value,
         severity=event.severity.value,
-        source_ip=(
-            str(event.source_ip)
-            if event.source_ip is not None
-            else None
-        ),
+        source_ip=(str(event.source_ip) if event.source_ip is not None else None),
         destination_ip=None,
         username=event.username,
         message=event.message,
@@ -99,9 +94,7 @@ def test_brute_force_threshold(session, hostname, engine):
     assert findings[0].event_count == 5
 
 
-def test_below_brute_force_threshold(
-    session, hostname, engine
-):
+def test_below_brute_force_threshold(session, hostname, engine):
     for _ in range(4):
         event = create_event(session, hostname)
 
@@ -122,23 +115,16 @@ def test_password_spraying(session, hostname, engine):
     assert findings[0].rule_id == "AUTH-002"
 
 
-def test_spraying_requires_distinct_accounts(
-    session, hostname, engine
-):
+def test_spraying_requires_distinct_accounts(session, hostname, engine):
     for _ in range(6):
         event = create_event(session, hostname)
 
     findings = engine.analyze(event)
 
-    assert all(
-        finding.rule_id != "AUTH-002"
-        for finding in findings
-    )
+    assert all(finding.rule_id != "AUTH-002" for finding in findings)
 
 
-def test_suspicious_successful_login(
-    session, hostname, engine
-):
+def test_suspicious_successful_login(session, hostname, engine):
     for _ in range(5):
         create_event(
             session,
@@ -159,9 +145,7 @@ def test_suspicious_successful_login(
     assert findings[0].event_count == 6
 
 
-def test_normal_successful_login(
-    session, hostname, engine
-):
+def test_normal_successful_login(session, hostname, engine):
     event = create_event(
         session,
         hostname,

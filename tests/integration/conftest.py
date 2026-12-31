@@ -30,9 +30,7 @@ def user_factory():
                 user_id=identifier,
                 username=f"test-{identifier.hex}",
                 email=f"{identifier.hex}@example.invalid",
-                password_hash=hash_password(
-                    secrets.token_urlsafe(32)
-                ),
+                password_hash=hash_password(secrets.token_urlsafe(32)),
                 role=role,
                 is_active=True,
             )
@@ -47,11 +45,7 @@ def user_factory():
 
     with SessionLocal() as session:
         for identifier in created_ids:
-            session.execute(
-                delete(UserRecord).where(
-                    UserRecord.user_id == identifier
-                )
-            )
+            session.execute(delete(UserRecord).where(UserRecord.user_id == identifier))
 
         session.commit()
 

@@ -11,6 +11,7 @@ from tests.integration.test_alert_workflow import alert_id as alert_id_fixture  
 def provide_alert_id(request):
     return request.getfixturevalue("alert_id_fixture")
 
+
 BASE = "/api/v1/alerts"
 
 OPERATIONS = [
@@ -60,9 +61,7 @@ def test_forged_actor_rejected(
     payload,
     expected,
 ):
-    before = analyst_client.get(
-        f"{BASE}/{alert_id}/workflow"
-    )
+    before = analyst_client.get(f"{BASE}/{alert_id}/workflow")
     assert before.status_code == 200
 
     response = analyst_client.request(
@@ -74,14 +73,11 @@ def test_forged_actor_rejected(
     assert response.status_code == 422
 
     assert any(
-        error["type"] == "extra_forbidden"
-        and error["loc"][-1] == "actor"
+        error["type"] == "extra_forbidden" and error["loc"][-1] == "actor"
         for error in response.json()["detail"]
     )
 
-    assert_unchanged(
-        analyst_client, alert_id, before.json()
-    )
+    assert_unchanged(analyst_client, alert_id, before.json())
 
 
 @pytest.mark.parametrize(
@@ -96,9 +92,7 @@ def test_anonymous_mutation_rejected(
     payload,
     expected,
 ):
-    before = analyst_client.get(
-        f"{BASE}/{alert_id}/workflow"
-    )
+    before = analyst_client.get(f"{BASE}/{alert_id}/workflow")
     assert before.status_code == 200
 
     with TestClient(app) as client:
@@ -110,9 +104,7 @@ def test_anonymous_mutation_rejected(
 
     assert response.status_code == 401
 
-    assert_unchanged(
-        analyst_client, alert_id, before.json()
-    )
+    assert_unchanged(analyst_client, alert_id, before.json())
 
 
 @pytest.mark.parametrize(
@@ -127,9 +119,7 @@ def test_viewer_mutation_rejected(
     payload,
     expected,
 ):
-    before = viewer_client.get(
-        f"{BASE}/{alert_id}/workflow"
-    )
+    before = viewer_client.get(f"{BASE}/{alert_id}/workflow")
     assert before.status_code == 200
 
     response = viewer_client.request(
@@ -140,9 +130,7 @@ def test_viewer_mutation_rejected(
 
     assert response.status_code == 403
 
-    assert_unchanged(
-        viewer_client, alert_id, before.json()
-    )
+    assert_unchanged(viewer_client, alert_id, before.json())
 
 
 @pytest.mark.parametrize(
@@ -167,9 +155,7 @@ def test_verified_actor_recorded(
 
     assert response.status_code == expected
 
-    history = client.get(
-        f"{BASE}/{alert_id}/history"
-    )
+    history = client.get(f"{BASE}/{alert_id}/history")
 
     assert history.status_code == 200
 

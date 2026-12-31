@@ -58,9 +58,7 @@ def write_cache(db: Session, result: ReputationResult) -> None:
     db.execute(statement)
 
 
-def read_indicator(
-    db: Session, ip: str
-) -> ThreatIndicatorRecord | None:
+def read_indicator(db: Session, ip: str) -> ThreatIndicatorRecord | None:
     return db.get(ThreatIndicatorRecord, ip)
 
 
@@ -84,11 +82,7 @@ def save_indicator(
 
     statement = statement.on_conflict_do_update(
         index_elements=["ip"],
-        set_={
-            name: value
-            for name, value in values.items()
-            if name != "ip"
-        },
+        set_={name: value for name, value in values.items() if name != "ip"},
     )
 
     db.execute(statement)

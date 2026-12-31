@@ -40,8 +40,7 @@ def add_event(
 ):
     record = SecurityEventRecord(
         event_id=uuid4(),
-        timestamp=context["end_time"]
-        - timedelta(seconds=seconds_ago),
+        timestamp=context["end_time"] - timedelta(seconds=seconds_ago),
         source="linux-auth",
         hostname=hostname or context["hostname"],
         event_type=event_type,
@@ -152,9 +151,7 @@ def test_invalid_time_window(session, context):
 
 
 def test_naive_timestamp_rejected(session, context):
-    context["end_time"] = context["end_time"].replace(
-        tzinfo=None
-    )
+    context["end_time"] = context["end_time"].replace(tzinfo=None)
 
     with pytest.raises(ValueError):
         query_history(session, context)

@@ -85,9 +85,7 @@ def real_account_factory():
         with SessionLocal() as session:
             for identifier in created_ids:
                 session.execute(
-                    delete(UserRecord).where(
-                        UserRecord.user_id == identifier
-                    )
+                    delete(UserRecord).where(UserRecord.user_id == identifier)
                 )
             session.commit()
 
@@ -111,11 +109,7 @@ def login_headers(client, account):
 
     assert response.status_code == 200
 
-    return {
-        "Authorization": (
-            f"Bearer {response.json()['access_token']}"
-        )
-    }
+    return {"Authorization": (f"Bearer {response.json()['access_token']}")}
 
 
 @pytest.mark.parametrize("role", ["admin", "analyst"])
@@ -155,9 +149,7 @@ def test_real_login_workflow_identity(
     activities = history.json()
 
     assert len(activities) == 1
-    assert activities[0]["actor"] == str(
-        account["user_id"]
-    )
+    assert activities[0]["actor"] == str(account["user_id"])
     assert activities[0]["alert_id"] == str(alert_id)
 
 
@@ -248,8 +240,7 @@ def test_real_login_actor_spoofing_rejected(
     assert response.status_code == 422
 
     assert any(
-        error["type"] == "extra_forbidden"
-        and error["loc"][-1] == "actor"
+        error["type"] == "extra_forbidden" and error["loc"][-1] == "actor"
         for error in response.json()["detail"]
     )
 

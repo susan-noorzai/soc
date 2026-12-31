@@ -44,9 +44,7 @@ def ingest_collector_event(
         collector.collector_type not in allowed_types
         or event.source.strip().lower() != collector.source
         or event.hostname.strip().lower() != collector.hostname
-        or event.event_type not in allowed_types[
-            collector.collector_type
-        ]
+        or event.event_type not in allowed_types[collector.collector_type]
     ):
         raise HTTPException(
             status_code=403,
@@ -54,8 +52,7 @@ def ingest_collector_event(
         )
 
     if event.event_type in authentication_types and (
-        event.source_ip is None
-        or not (event.username and event.username.strip())
+        event.source_ip is None or not (event.username and event.username.strip())
     ):
         raise HTTPException(
             status_code=422,
@@ -86,9 +83,7 @@ def ingest_collector_event(
     try:
         result = IngestionService(db).ingest(scoped_event)
 
-        return CollectorEventReceipt(
-            event_id=result.event_id
-        )
+        return CollectorEventReceipt(event_id=result.event_id)
 
     except ValueError:
         raise HTTPException(

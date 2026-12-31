@@ -41,11 +41,7 @@ def real_admin():
 
     finally:
         with SessionLocal() as session:
-            session.execute(
-                delete(UserRecord).where(
-                    UserRecord.user_id == user_id
-                )
-            )
+            session.execute(delete(UserRecord).where(UserRecord.user_id == user_id))
             session.commit()
 
 
@@ -73,11 +69,7 @@ def auth_headers(client, account):
 
     assert response.status_code == 200
 
-    return {
-        "Authorization": (
-            f"Bearer {response.json()['access_token']}"
-        )
-    }
+    return {"Authorization": (f"Bearer {response.json()['access_token']}")}
 
 
 def test_postgresql_backend():
@@ -112,9 +104,7 @@ def test_wrong_password(real_client, real_admin):
     response = login(real_client, account)
 
     assert response.status_code == 401
-    assert response.json()["detail"] == (
-        "Invalid username or password"
-    )
+    assert response.json()["detail"] == ("Invalid username or password")
     assert "access_token" not in response.json()
 
 
@@ -128,9 +118,7 @@ def test_unknown_username(real_client):
     )
 
     assert response.status_code == 401
-    assert response.json()["detail"] == (
-        "Invalid username or password"
-    )
+    assert response.json()["detail"] == ("Invalid username or password")
 
 
 def test_inactive_account(real_client, real_admin):
@@ -150,9 +138,7 @@ def test_inactive_account(real_client, real_admin):
 def test_normalized_username(real_client, real_admin):
     account = {
         **real_admin,
-        "username": (
-            f" {real_admin['username'].upper()} "
-        ),
+        "username": (f" {real_admin['username'].upper()} "),
     }
 
     response = login(real_client, account)
@@ -165,9 +151,7 @@ def test_jwt_identity(real_client, real_admin):
 
     assert response.status_code == 200
 
-    claims = decode_access_token(
-        response.json()["access_token"]
-    )
+    claims = decode_access_token(response.json()["access_token"])
 
     assert claims["sub"] == str(real_admin["user_id"])
 
@@ -225,9 +209,7 @@ def test_no_credential_exposure(real_client, real_admin):
 
 def test_last_login_persistence(real_client, real_admin):
     with SessionLocal() as session:
-        user = UserRepository(session).get_by_id(
-            real_admin["user_id"]
-        )
+        user = UserRepository(session).get_by_id(real_admin["user_id"])
 
         assert user.last_login_at is None
 
@@ -236,9 +218,7 @@ def test_last_login_persistence(real_client, real_admin):
     assert response.status_code == 200
 
     with SessionLocal() as session:
-        user = UserRepository(session).get_by_id(
-            real_admin["user_id"]
-        )
+        user = UserRepository(session).get_by_id(real_admin["user_id"])
 
         assert user.last_login_at is not None
 
@@ -246,9 +226,7 @@ def test_last_login_persistence(real_client, real_admin):
 def test_deactivation_after_login(real_client, real_admin):
     headers = auth_headers(real_client, real_admin)
 
-    assert real_client.get(
-        ME, headers=headers
-    ).status_code == 200
+    assert real_client.get(ME, headers=headers).status_code == 200
 
     with SessionLocal() as session:
         repository = UserRepository(session)

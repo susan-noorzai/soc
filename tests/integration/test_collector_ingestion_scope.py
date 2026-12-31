@@ -52,15 +52,12 @@ def collector_case():
         with SessionLocal() as session:
             session.execute(
                 delete(SecurityEventRecord).where(
-                    SecurityEventRecord.event_id.in_(
-                        [event_id, scoped_id]
-                    )
+                    SecurityEventRecord.event_id.in_([event_id, scoped_id])
                 )
             )
             session.execute(
                 delete(CollectorCredentialRecord).where(
-                    CollectorCredentialRecord.collector_id
-                    == credential.collector_id
+                    CollectorCredentialRecord.collector_id == credential.collector_id
                 )
             )
             session.commit()
@@ -88,8 +85,7 @@ def test_authenticated_ingestion_and_deduplication(
     with SessionLocal() as session:
         records = session.scalars(
             select(SecurityEventRecord).where(
-                SecurityEventRecord.hostname
-                == payload["hostname"]
+                SecurityEventRecord.hostname == payload["hostname"]
             )
         ).all()
 
@@ -123,9 +119,7 @@ def test_unauthorized_scope_rejected(collector_case, field):
     assert response.status_code == 403
 
     with SessionLocal() as session:
-        assert session.get(
-            SecurityEventRecord, scoped_id
-        ) is None
+        assert session.get(SecurityEventRecord, scoped_id) is None
 
 
 def submit_with_key(key, payload):
@@ -155,18 +149,14 @@ def test_expired_collector_key(collector_case):
     assert response.status_code == 401
 
     with SessionLocal() as session:
-        assert session.get(
-            SecurityEventRecord, scoped_id
-        ) is None
+        assert session.get(SecurityEventRecord, scoped_id) is None
 
 
 def test_revoked_collector_key(collector_case):
     credential, payload, scoped_id = collector_case
 
     with SessionLocal() as session:
-        CollectorCredentialService(session).revoke(
-            credential.collector_id
-        )
+        CollectorCredentialService(session).revoke(credential.collector_id)
         session.commit()
 
     response = submit_with_key(credential.key, payload)
@@ -174,9 +164,7 @@ def test_revoked_collector_key(collector_case):
     assert response.status_code == 401
 
     with SessionLocal() as session:
-        assert session.get(
-            SecurityEventRecord, scoped_id
-        ) is None
+        assert session.get(SecurityEventRecord, scoped_id) is None
 
 
 def test_rotated_collector_key(collector_case):
@@ -210,9 +198,7 @@ def test_required_telemetry(collector_case, field):
     assert response.status_code == 422
 
     with SessionLocal() as session:
-        assert session.get(
-            SecurityEventRecord, scoped_id
-        ) is None
+        assert session.get(SecurityEventRecord, scoped_id) is None
 
 
 @pytest.mark.parametrize(

@@ -29,8 +29,7 @@ def wazuh_credential():
         with SessionLocal() as session:
             session.execute(
                 delete(CollectorCredentialRecord).where(
-                    CollectorCredentialRecord.collector_id
-                    == material.collector_id
+                    CollectorCredentialRecord.collector_id == material.collector_id
                 )
             )
             session.commit()
@@ -40,9 +39,7 @@ def test_wazuh_credential_scope(wazuh_credential):
     material, hostname = wazuh_credential
 
     with SessionLocal() as session:
-        record = CollectorCredentialService(session).authenticate(
-            material.key
-        )
+        record = CollectorCredentialService(session).authenticate(material.key)
 
         assert record.collector_id == material.collector_id
         assert record.collector_type == "wazuh"

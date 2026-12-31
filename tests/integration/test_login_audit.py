@@ -30,15 +30,11 @@ def audited_login():
         identifiers.append(request_id)
 
         with SessionLocal() as session:
-            records = AuditRepository(session).list_events(
-                request_id=request_id
-            )
+            records = AuditRepository(session).list_events(request_id=request_id)
 
             assert len(records) == 1
 
-            event = AuditEventResponse.model_validate(
-                records[0]
-            )
+            event = AuditEventResponse.model_validate(records[0])
 
         return response, event
 
@@ -55,9 +51,7 @@ def audited_login():
 
 
 def test_successful_login_audit(client_factory, audited_login):
-    client, user_id, username, password = prepare_account(
-        client_factory, "viewer"
-    )
+    client, user_id, username, password = prepare_account(client_factory, "viewer")
 
     response, event = audited_login(
         client,
@@ -76,9 +70,7 @@ def test_successful_login_audit(client_factory, audited_login):
 
 
 def test_failed_login_audit(client_factory, audited_login):
-    client, user_id, username, _ = prepare_account(
-        client_factory, "viewer"
-    )
+    client, user_id, username, _ = prepare_account(client_factory, "viewer")
 
     response, event = audited_login(
         client,

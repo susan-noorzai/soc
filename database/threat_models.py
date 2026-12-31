@@ -18,17 +18,11 @@ from database.connection import Base
 class ThreatReputationRecord(Base):
     __tablename__ = "threat_reputation_cache"
 
-    provider: Mapped[str] = mapped_column(
-        String(20), primary_key=True
-    )
+    provider: Mapped[str] = mapped_column(String(20), primary_key=True)
 
-    ip: Mapped[str] = mapped_column(
-        String(45), primary_key=True
-    )
+    ip: Mapped[str] = mapped_column(String(45), primary_key=True)
 
-    payload: Mapped[dict] = mapped_column(
-        JSON, nullable=False
-    )
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
 
     expires_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
@@ -45,21 +39,13 @@ class ThreatIndicatorRecord(Base):
         ),
     )
 
-    ip: Mapped[str] = mapped_column(
-        String(45), primary_key=True
-    )
+    ip: Mapped[str] = mapped_column(String(45), primary_key=True)
 
-    label: Mapped[str] = mapped_column(
-        String(120), nullable=False
-    )
+    label: Mapped[str] = mapped_column(String(120), nullable=False)
 
-    confidence: Mapped[int] = mapped_column(
-        Integer, nullable=False
-    )
+    confidence: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False
-    )
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False)
 
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False

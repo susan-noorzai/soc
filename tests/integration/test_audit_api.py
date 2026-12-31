@@ -89,9 +89,7 @@ def test_non_admin_audit_denied(client_factory, audit_ids, role):
     assert response.status_code == 403
 
     with SessionLocal() as session:
-        records = AuditRepository(session).list_events(
-            request_id=audit_ids[-1]
-        )
+        records = AuditRepository(session).list_events(request_id=audit_ids[-1])
 
         assert len(records) == 1
         assert records[0].action == "audit_read"
@@ -114,9 +112,7 @@ def test_admin_audit_access_is_logged(client_factory, audit_ids):
     assert response.status_code == 200
 
     with SessionLocal() as session:
-        records = AuditRepository(session).list_events(
-            request_id=audit_ids[-1]
-        )
+        records = AuditRepository(session).list_events(request_id=audit_ids[-1])
 
         assert len(records) == 1
         assert records[0].action == "audit_read"

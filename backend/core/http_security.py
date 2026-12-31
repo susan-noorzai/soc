@@ -30,9 +30,7 @@ async def safe_validation_error(
 
     for item in error.errors()[:50]:
         location = [
-            part
-            if isinstance(part, int) or part in SAFE_FIELDS
-            else "field"
+            part if isinstance(part, int) or part in SAFE_FIELDS else "field"
             for part in item["loc"]
         ]
 

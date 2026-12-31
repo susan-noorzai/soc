@@ -19,11 +19,15 @@ class LoginRateLimiter:
         max_buckets=10000,
         clock=monotonic,
     ):
-        if min(
-            account_limit,
-            ip_limit,
-            window_seconds,
-        ) < 1 or max_buckets < 2:
+        if (
+            min(
+                account_limit,
+                ip_limit,
+                window_seconds,
+            )
+            < 1
+            or max_buckets < 2
+        ):
             raise ValueError("Invalid rate limiter settings")
 
         self.account_limit = account_limit
@@ -68,36 +72,26 @@ class LoginRateLimiter:
                 if bucket is not None and len(bucket) >= limit:
                     retry = max(
                         retry,
-                        ceil(
-                            bucket[0] + self.window_seconds - now
-                        ),
+                        ceil(bucket[0] + self.window_seconds - now),
                     )
 
             if retry:
                 return max(1, retry)
 
-            missing = sum(
-                key not in self.buckets
-                for key, _ in keys
-            )
+            missing = sum(key not in self.buckets for key, _ in keys)
 
             if len(self.buckets) + missing > self.max_buckets:
                 for key, bucket in list(self.buckets.items()):
                     if bucket[-1] <= cutoff:
                         del self.buckets[key]
 
-                missing = sum(
-                    key not in self.buckets
-                    for key, _ in keys
-                )
+                missing = sum(key not in self.buckets for key, _ in keys)
 
                 if len(self.buckets) + missing > self.max_buckets:
                     return self.window_seconds
 
             for key, _ in keys:
-                self.buckets.setdefault(
-                    key, deque()
-                ).append(now)
+                self.buckets.setdefault(key, deque()).append(now)
 
             return None
 

@@ -22,25 +22,15 @@ class ReputationResult(BaseModel):
     ip: str
     status: LookupStatus
 
-    abuse_score: int | None = Field(
-        default=None, ge=0, le=100, strict=True
-    )
+    abuse_score: int | None = Field(default=None, ge=0, le=100, strict=True)
 
-    total_reports: int | None = Field(
-        default=None, ge=0, strict=True
-    )
+    total_reports: int | None = Field(default=None, ge=0, strict=True)
 
-    malicious: int | None = Field(
-        default=None, ge=0, strict=True
-    )
+    malicious: int | None = Field(default=None, ge=0, strict=True)
 
-    suspicious: int | None = Field(
-        default=None, ge=0, strict=True
-    )
+    suspicious: int | None = Field(default=None, ge=0, strict=True)
 
-    checked_at: AwareDatetime = Field(
-        default_factory=lambda: datetime.now(UTC)
-    )
+    checked_at: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class IndicatorInput(BaseModel):

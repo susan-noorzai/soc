@@ -41,9 +41,7 @@ router = APIRouter(
 
 Administrator = Annotated[
     UserRecord,
-    Depends(
-        require_permission(Permission.MANAGE_USERS)
-    ),
+    Depends(require_permission(Permission.MANAGE_USERS)),
 ]
 
 T = TypeVar("T")

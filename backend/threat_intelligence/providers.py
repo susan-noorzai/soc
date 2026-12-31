@@ -81,10 +81,7 @@ def query_provider(
                 total_reports=data["totalReports"],
             )
 
-        if (
-            data["type"] != "ip_address"
-            or normalize_public_ip(data["id"]) != address
-        ):
+        if data["type"] != "ip_address" or normalize_public_ip(data["id"]) != address:
             return result("unavailable")
 
         stats = data["attributes"]["last_analysis_stats"]

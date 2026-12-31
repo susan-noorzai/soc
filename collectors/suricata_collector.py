@@ -40,9 +40,7 @@ def iter_events(path: Path):
                 event = normalize_suricata_event(document, hostname="suricata-lab")
 
             except (ValueError, TypeError, AttributeError):
-                raise ValueError(
-                    f"Invalid telemetry at line {line_number}"
-                ) from None
+                raise ValueError(f"Invalid telemetry at line {line_number}") from None
 
             if event is not None:
                 yield event
@@ -65,9 +63,7 @@ def main(argv=None) -> int:
 
     try:
         if args.dry_run:
-            accepted = sum(
-                1 for _ in iter_events(args.input_file)
-            )
+            accepted = sum(1 for _ in iter_events(args.input_file))
 
             print(f"Normalized events: {accepted}")
             return 0 if accepted else 1

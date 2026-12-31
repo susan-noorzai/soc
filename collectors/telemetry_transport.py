@@ -21,7 +21,7 @@ def submit_event(client, event, key, pause=time.sleep):
 
     for attempt in range(3):
         status = None
-        delay = 2 ** attempt
+        delay = 2**attempt
 
         try:
             response = client.post(
@@ -68,5 +68,3 @@ def submit_event(client, event, key, pause=time.sleep):
         pause(delay)
 
     raise SubmissionError()
-
-

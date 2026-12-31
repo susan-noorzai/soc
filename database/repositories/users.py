@@ -94,9 +94,7 @@ class UserRepository:
     def count_users(self) -> int:
         """Count all persistent user identities."""
 
-        statement = select(func.count()).select_from(
-            UserRecord
-        )
+        statement = select(func.count()).select_from(UserRecord)
 
         return int(self.session.scalar(statement) or 0)
 
@@ -118,9 +116,7 @@ class UserRepository:
         """Serialize sensitive user management transactions."""
 
         self.session.execute(
-            text(
-                "SELECT pg_advisory_xact_lock(:lock_key)"
-            ),
+            text("SELECT pg_advisory_xact_lock(:lock_key)"),
             {"lock_key": 734190213},
         )
 
@@ -146,10 +142,7 @@ class UserRepository:
     ) -> UserRecord:
         """Replace a user's stored password hash."""
 
-        if (
-            not password_hash.startswith("$argon2id$")
-            or len(password_hash) > 512
-        ):
+        if not password_hash.startswith("$argon2id$") or len(password_hash) > 512:
             raise ValueError("Invalid password hash")
 
         user.password_hash = password_hash
@@ -157,4 +150,3 @@ class UserRepository:
         self.session.flush()
 
         return user
-

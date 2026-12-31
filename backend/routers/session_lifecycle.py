@@ -48,9 +48,7 @@ def verified_claims(credentials):
 def limit_sensitive_operation(request, username):
     ip = request.client.host if request.client else "unknown"
 
-    retry = get_login_rate_limiter(request).check(
-        username, ip
-    )
+    retry = get_login_rate_limiter(request).check(username, ip)
 
     if retry is not None:
         raise HTTPException(
@@ -102,9 +100,7 @@ def logout(
 ):
     claims = verified_claims(credentials)
 
-    return execute_operation(
-        lambda: SessionManagementService(db).logout(claims)
-    )
+    return execute_operation(lambda: SessionManagementService(db).logout(claims))
 
 
 @router.post("/auth/password/change", status_code=204)
@@ -119,18 +115,14 @@ def change_password(
     limit_sensitive_operation(request, user.username)
 
     return execute_operation(
-        lambda: SessionManagementService(db).change_password(
-            claims, payload
-        )
+        lambda: SessionManagementService(db).change_password(claims, payload)
     )
 
 
 @router.post(
     "/users/{user_id}/password/reset",
     status_code=204,
-    dependencies=[
-        Depends(require_permission(Permission.MANAGE_USERS))
-    ],
+    dependencies=[Depends(require_permission(Permission.MANAGE_USERS))],
 )
 def reset_password(
     user_id: UUID,
@@ -144,7 +136,5 @@ def reset_password(
     limit_sensitive_operation(request, user.username)
 
     return execute_operation(
-        lambda: SessionManagementService(db).reset_password(
-            claims, user_id, payload
-        )
+        lambda: SessionManagementService(db).reset_password(claims, user_id, payload)
     )

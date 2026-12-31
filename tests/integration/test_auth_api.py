@@ -159,9 +159,7 @@ def test_invalid_login_payload(auth_context, payload):
 def test_database_failure(auth_context):
     client, session, _ = auth_context
 
-    session.scalar.side_effect = SQLAlchemyError(
-        "Simulated database failure"
-    )
+    session.scalar.side_effect = SQLAlchemyError("Simulated database failure")
 
     response = client.post(
         "/api/v1/auth/login",
@@ -179,9 +177,7 @@ def test_database_failure(auth_context):
 def test_commit_failure(auth_context):
     client, session, _ = auth_context
 
-    session.commit.side_effect = SQLAlchemyError(
-        "Simulated commit failure"
-    )
+    session.commit.side_effect = SQLAlchemyError("Simulated commit failure")
 
     response = client.post(
         "/api/v1/auth/login",
