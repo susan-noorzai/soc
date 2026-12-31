@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
+from backend.routers.alert_workflow import router as workflow_router
 from backend.routers.alerts import router as alerts_router
 from backend.routers.events import router as events_router
 from backend.schemas.security_event import SecurityEvent
@@ -48,4 +49,5 @@ def analyze_event(event: SecurityEvent):
 
 app.include_router(events_router)
 
+app.include_router(workflow_router)
 app.include_router(alerts_router)

@@ -14,6 +14,8 @@ from backend.schemas.security_event import (
 
 class AlertStatus(str, Enum):
     OPEN = "open"
+    ACKNOWLEDGED = "acknowledged"
+    ESCALATED = "escalated"
     INVESTIGATING = "investigating"
     RESOLVED = "resolved"
     FALSE_POSITIVE = "false_positive"

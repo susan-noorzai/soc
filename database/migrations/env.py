@@ -2,13 +2,17 @@
 
 from alembic import context
 
-from database.alert_models import SecurityAlertRecord
+from database.alert_models import (
+    AlertActivityRecord,
+    SecurityAlertRecord,
+)
 from database.connection import Base, engine
 from database.models import SecurityEventRecord
 
 target_metadata = Base.metadata
 
 assert SecurityAlertRecord.__table__.metadata is target_metadata
+assert AlertActivityRecord.__table__.metadata is target_metadata
 
 assert SecurityEventRecord.__table__.metadata is target_metadata
 
