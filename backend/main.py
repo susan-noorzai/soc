@@ -4,7 +4,7 @@ from backend.core.audit_middleware import install_login_audit
 from backend.core.auth_dependencies import require_permission
 from backend.core.http_security import install_http_security
 from backend.core.permissions import Permission
-from backend.routers import vulnerability_management
+from backend.routers import machine_learning, vulnerability_management
 from backend.routers.alert_workflow import router as workflow_router
 from backend.routers.alerts import router as alerts_router
 from backend.routers.audit import router as audit_router
@@ -76,3 +76,4 @@ app.include_router(audit_router)
 app.include_router(users_router)
 app.include_router(session_router)
 app.include_router(vulnerability_management.router)
+app.include_router(machine_learning.router)

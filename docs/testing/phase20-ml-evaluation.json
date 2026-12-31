@@ -1,0 +1,55 @@
+{
+  "model_id": "16f269766ad99e527743e8552c4d576c6b0f215bba70b8dc03bb0d9edfcc0746",
+  "training_source": "synthetic-lab",
+  "experimental": true,
+  "dataset_windows": 480,
+  "training_windows": 288,
+  "normal_training_windows": 225,
+  "calibration_windows": 96,
+  "evaluation_windows": 96,
+  "evaluation_anomalies": 25,
+  "anomaly_threshold": 0.5673598064719165,
+  "features": [
+    "event_count",
+    "auth_failures",
+    "auth_successes",
+    "failed_users",
+    "unique_sources",
+    "unique_destinations",
+    "network_alerts",
+    "file_changes",
+    "malware_alerts",
+    "auth_failure_ratio"
+  ],
+  "isolation_forest": {
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96,
+    "true_positives": 24,
+    "true_negatives": 70,
+    "false_positives": 1,
+    "false_negatives": 1,
+    "false_positive_rate": 0.014084507042253521
+  },
+  "logistic_regression": {
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.9795918367346939,
+    "true_positives": 24,
+    "true_negatives": 71,
+    "false_positives": 0,
+    "false_negatives": 1,
+    "false_positive_rate": 0.0
+  },
+  "illustrative_rule_baseline": {
+    "precision": 0.7666666666666667,
+    "recall": 0.92,
+    "f1": 0.8363636363636363,
+    "true_positives": 23,
+    "true_negatives": 64,
+    "false_positives": 7,
+    "false_negatives": 2,
+    "false_positive_rate": 0.09859154929577464
+  },
+  "multiclass_macro_f1": 0.9843356643356643
+}

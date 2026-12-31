@@ -13,10 +13,12 @@ from database.alert_models import (
 from database.audit_models import SecurityAuditRecord
 from database.collector_models import CollectorCredentialRecord
 from database.connection import Base, engine
+from database.ml_models import MLAssessmentRecord
 from database.models import SecurityEventRecord
 from database.user_models import UserRecord
 
 target_metadata = Base.metadata
+assert MLAssessmentRecord.__table__.metadata is target_metadata
 
 assert CollectorCredentialRecord.__table__.metadata is target_metadata
 
