@@ -1,5 +1,7 @@
 from fastapi import FastAPI, HTTPException
 
+from backend.routers.alerts import router as alerts_router
+from backend.routers.events import router as events_router
 from backend.schemas.security_event import SecurityEvent
 from backend.services.normalizer import EventNormalizer
 from detection.engine import DetectionEngine
@@ -42,3 +44,8 @@ def analyze_event(event: SecurityEvent):
         ) from error
 
     return detection_engine.analyze(normalized_event)
+
+
+app.include_router(events_router)
+
+app.include_router(alerts_router)

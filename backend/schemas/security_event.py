@@ -26,9 +26,7 @@ class EventType(str, Enum):
 class MitreTechnique(BaseModel):
     """MITRE ATT&CK technique metadata."""
 
-    technique_id: str = Field(
-        pattern=r"^T[0-9]{4}(\.[0-9]{3})?$"
-    )
+    technique_id: str = Field(pattern=r"^T[0-9]{4}(\.[0-9]{3})?$")
     name: str = Field(min_length=1, max_length=255)
     tactic: str = Field(min_length=1, max_length=100)
     url: str = Field(min_length=1, max_length=500)
@@ -54,10 +52,6 @@ class SecurityEvent(BaseModel):
 
     risk_score: int = Field(default=0, ge=0, le=100)
 
-    mitre_techniques: list[MitreTechnique] = Field(
-        default_factory=list
-    )
+    mitre_techniques: list[MitreTechnique] = Field(default_factory=list)
 
-    detection_evidence: list[str] = Field(
-        default_factory=list
-    )
+    detection_evidence: list[str] = Field(default_factory=list)

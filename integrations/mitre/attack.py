@@ -17,6 +17,12 @@ class AttackTechnique:
 
 
 TECHNIQUES = {
+    "T1110.001": AttackTechnique(
+        technique_id="T1110.001",
+        name="Password Guessing",
+        tactic="Credential Access",
+        description="Repeated attempts to guess account passwords.",
+    ),
     "T1110": AttackTechnique(
         technique_id="T1110",
         name="Brute Force",
