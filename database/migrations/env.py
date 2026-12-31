@@ -2,7 +2,10 @@
 
 from alembic import context
 
-from database import threat_models  # noqa: F401
+from database import (
+    threat_models,  # noqa: F401
+    vulnerability_models,  # noqa: F401
+)
 from database.alert_models import (
     AlertActivityRecord,
     SecurityAlertRecord,
