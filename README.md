@@ -318,9 +318,30 @@ SentinelSOC is a functional cybersecurity laboratory, not a replacement for an e
 - External deployment would require additional vulnerability remediation, HTTPS, operational monitoring, scalability testing, and a formal security review.
 
 All simulations and response experiments should remain within systems that the operator owns or has explicit permission to test.
+## Application Screenshots
 
+The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
 
+## Application Screenshots
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/1.png" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/2.png" width="49%">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/3.png" width="49%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/4.png" width="49%">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/5.png" width="49%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/11.png" width="49%">
+  <img src="https://raw.githubusercontent.com/susan-noorzai/soc/main/screen/12.png" width="49%">
+</p>
 ## About the project
 
 What I value most about SentinelSOC is that it connects software engineering with practical cybersecurity work. Building it helped me understand why a detection rule alone is not enough: security teams also need reliable event data, useful evidence, investigation workflows, access controls, and a safe way to respond.
