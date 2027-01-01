@@ -324,10 +324,10 @@ The following screenshots demonstrate SentinelSOC's security monitoring, threat 
 
 | | |
 | :---: | :---: |
-| ![SentinelSOC Screenshot 1](screen/1.png) | ![SentinelSOC Screenshot 2](screen/2.png) |
+| ![SentinelSOC Screenshot 1](screen/1.png) |
+![SentinelSOC Screenshot 2](screen/2.png) |
 | ![SentinelSOC Screenshot 3](screen/3.png) | ![SentinelSOC Screenshot 4](screen/4.png) |
-| ![SentinelSOC Screenshot 5](screen/5.png) | ![SentinelSOC Screenshot 6](screen/6.png) |
-| ![SentinelSOC Screenshot 7](screen/7.png) | ![SentinelSOC Screenshot 8](screen/8.png) |
+| ![SentinelSOC Screenshot 5](screen/5.png) |
 | ![SentinelSOC Screenshot 9](screen/9.png) | ![SentinelSOC Screenshot 10](screen/10.png) |
 | ![SentinelSOC Screenshot 11](screen/11.png) | ![SentinelSOC Screenshot 12](screen/12.png) |
 | ![SentinelSOC Screenshot 13](screen/13.png) | ![SentinelSOC Screenshot 14](screen/14.png) |
