@@ -15,9 +15,11 @@ from database.collector_models import CollectorCredentialRecord
 from database.connection import Base, engine
 from database.ml_models import MLAssessmentRecord
 from database.models import SecurityEventRecord
+from database.soar_models import IncidentRecord
 from database.user_models import UserRecord
 
 target_metadata = Base.metadata
+assert IncidentRecord.__table__.metadata is target_metadata
 assert MLAssessmentRecord.__table__.metadata is target_metadata
 
 assert CollectorCredentialRecord.__table__.metadata is target_metadata
