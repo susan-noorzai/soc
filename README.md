@@ -1,5 +1,7 @@
 # SentinelSOC
+### SOC Overview
 
+![SOC Overview](./screen/1.png?raw=true)
 **A hands-on Security Operations Center platform for threat detection, investigation, and incident response.**
 
 SentinelSOC is a cybersecurity engineering project that brings several parts of a Security Operations Center (SOC) together in one platform. It collects security events, identifies suspicious activity, correlates alerts, maps threats to MITRE ATT&CK, and gives analysts a dashboard for investigating and responding to incidents.
@@ -319,32 +321,7 @@ SentinelSOC is a functional cybersecurity laboratory, not a replacement for an e
 
 All simulations and response experiments should remain within systems that the operator owns or has explicit permission to test.
 
-## Application Screenshots
 
-The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
-
-### SOC Overview
-
-![SOC Overview](screen/1.png)
-
-### Security Monitoring and Investigation
-
-| Security Events | Event Investigation |
-| :---: | :---: |
-| ![Security Events](screen/2.png) | ![Event Investigation](screen/3.png) |
-
-| Security Alerts | Incident Response |
-| :---: | :---: |
-| ![Security Alerts](screen/4.png) | ![Incident Response](screen/5.png) |
-
-### Additional Dashboard Features
-
-| | |
-| :---: | :---: |
-| ![SentinelSOC Dashboard](screen/10.png) | ![SentinelSOC Dashboard](screen/11.png) |
-| ![SentinelSOC Dashboard](screen/12.png) | ![SentinelSOC Dashboard](screen/13.png) |
-| ![SentinelSOC Dashboard](screen/14.png) | ![SentinelSOC Dashboard](screen/15.png) |
-| ![SentinelSOC Dashboard](screen/16.png) | ![SentinelSOC Dashboard](screen/17.png) |
 
 ## About the project
 
