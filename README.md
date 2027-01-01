@@ -320,19 +320,30 @@ SentinelSOC is a functional cybersecurity laboratory, not a replacement for an e
 All simulations and response experiments should remain within systems that the operator owns or has explicit permission to test.
 ## Application Screenshots
 
-The following screenshots demonstrate SentinelSOC's security monitoring, threat investigation, machine learning analysis, incident response, and administrative capabilities within a controlled laboratory environment.
+The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
+
+### SOC Overview
+
+![SOC Overview](screen/1.png)
+
+### Security Monitoring and Investigation
+
+| Security Events | Event Investigation |
+| :---: | :---: |
+| ![Security Events](screen/2.png) | ![Event Investigation](screen/3.png) |
+
+| Security Alerts | Incident Response |
+| :---: | :---: |
+| ![Security Alerts](screen/4.png) | ![Incident Response](screen/5.png) |
+
+### Additional Dashboard Features
 
 | | |
 | :---: | :---: |
-| ![SentinelSOC Screenshot 1](screen/1.png) |
-![SentinelSOC Screenshot 2](screen/2.png) |
-| ![SentinelSOC Screenshot 3](screen/3.png) | ![SentinelSOC Screenshot 4](screen/4.png) |
-| ![SentinelSOC Screenshot 5](screen/5.png) |
-| ![SentinelSOC Screenshot 9](screen/9.png) | ![SentinelSOC Screenshot 10](screen/10.png) |
-| ![SentinelSOC Screenshot 11](screen/11.png) | ![SentinelSOC Screenshot 12](screen/12.png) |
-| ![SentinelSOC Screenshot 13](screen/13.png) | ![SentinelSOC Screenshot 14](screen/14.png) |
-| ![SentinelSOC Screenshot 15](screen/15.png) | ![SentinelSOC Screenshot 16](screen/16.png) |
-![SentinelSOC Screenshot 17](screen/17.png)
+| ![SentinelSOC Dashboard](screen/10.png) | ![SentinelSOC Dashboard](screen/11.png) |
+| ![SentinelSOC Dashboard](screen/12.png) | ![SentinelSOC Dashboard](screen/13.png) |
+| ![SentinelSOC Dashboard](screen/14.png) | ![SentinelSOC Dashboard](screen/15.png) |
+| ![SentinelSOC Dashboard](screen/16.png) | ![SentinelSOC Dashboard](screen/17.png) |
 ## About the project
 
 What I value most about SentinelSOC is that it connects software engineering with practical cybersecurity work. Building it helped me understand why a detection rule alone is not enough: security teams also need reliable event data, useful evidence, investigation workflows, access controls, and a safe way to respond.
