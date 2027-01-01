@@ -319,29 +319,28 @@ SentinelSOC is a functional cybersecurity laboratory, not a replacement for an e
 
 All simulations and response experiments should remain within systems that the operator owns or has explicit permission to test.
 
-## Application Screenshots
-
 <p align="center">
   <img src="screen/1.jpg" width="100%">
 </p>
 
 <p align="center">
-  <img src="screen/2.jpg" width="49%">
-    </p>
-
-<p>
-  <img src="screen/3.jpg" width="49%">
+  <img src="screen/2.jpg" width="100%">
 </p>
 
 <p align="center">
-  <img src="screen/4.jpg" width="49%">
-  <img src="screen/5.jpg" width="49%">
+  <img src="screen/3.jpg" width="100%">
 </p>
 
 <p align="center">
-  <img src="screen/11.jpg" width="49%">
-  <img src="screen/12.jpg" width="49%">
+  <img src="screen/4.jpg" width="100%">
 </p>
+
+<p align="center">
+  <img src="screen/5.jpg" width="100%">
+</p>
+
+
+
 
 ### About the project
 
