@@ -1,4 +1,7 @@
 # SentinelSOC
+### SOC Overview
+
+![SOC Overview](screen/1.png)
 
 **A hands-on Security Operations Center platform for threat detection, investigation, and incident response.**
 
@@ -322,9 +325,10 @@ All simulations and response experiments should remain within systems that the o
 
 The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
 
-### SOC Overview
+## Application Screenshots
 
-![SOC Overview](screen/1.png)
+The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
+
 
 ### Security Monitoring and Investigation
 
@@ -341,7 +345,7 @@ The following screenshots demonstrate SentinelSOC's capabilities within a contro
 | | |
 | :---: | :---: |
 | ![SentinelSOC Dashboard](screen/10.png) | ![SentinelSOC Dashboard](screen/11.png) |
-| ![SentinelSOC Dashboard](screen/12.png) | 
+| ![SentinelSOC Dashboard](screen/12.png) | ![SentinelSOC Dashboard](screen/13.png) |
 | ![SentinelSOC Dashboard](screen/14.png) | ![SentinelSOC Dashboard](screen/15.png) |
 | ![SentinelSOC Dashboard](screen/16.png) | ![SentinelSOC Dashboard](screen/17.png) |
 ## About the project
