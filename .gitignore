@@ -37,3 +37,8 @@ frontend/dist/
 .DS_Store
 *.tmp
 *.bak
+
+# Phase 23 private deployment files
+/.env.deploy
+/.env.deploy.db
+/backups/phase23/
