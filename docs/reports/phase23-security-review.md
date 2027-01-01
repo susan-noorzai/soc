@@ -47,5 +47,13 @@ The deployment is intended for local development and demonstration.
 Public deployment requires further vulnerability review,
 production configuration, TLS, and operational approval.
 
-CI is configured but successful execution must still be verified.
+## CI Verification
+
+GitHub Actions run #1 passed successfully.
+
+- Verified commit: ae76174
+- Backend Quality and Security: Passed
+- Frontend Quality and Security: Passed
+- Docker Image Builds: Passed
+- Total duration: 1 minute 41 seconds.
 Automatic production deployment is not configured.
