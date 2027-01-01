@@ -332,7 +332,6 @@ The following screenshots demonstrate SentinelSOC's security monitoring, threat 
 | ![SentinelSOC Screenshot 11](screen/11.png) | ![SentinelSOC Screenshot 12](screen/12.png) |
 | ![SentinelSOC Screenshot 13](screen/13.png) | ![SentinelSOC Screenshot 14](screen/14.png) |
 | ![SentinelSOC Screenshot 15](screen/15.png) | ![SentinelSOC Screenshot 16](screen/16.png) |
-
 ![SentinelSOC Screenshot 17](screen/17.png)
 ## About the project
 
