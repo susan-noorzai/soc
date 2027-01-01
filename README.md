@@ -327,6 +327,9 @@ All simulations and response experiments should remain within systems that the o
 
 <p align="center">
   <img src="screen/2.jpg" width="49%">
+    </p>
+
+<p>
   <img src="screen/3.jpg" width="49%">
 </p>
 
