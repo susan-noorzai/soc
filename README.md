@@ -1,7 +1,5 @@
 # SentinelSOC
-### SOC Overview
 
-![SOC Overview](./screen/1.png?raw=true)
 **A hands-on Security Operations Center platform for threat detection, investigation, and incident response.**
 
 SentinelSOC is a cybersecurity engineering project that brings several parts of a Security Operations Center (SOC) together in one platform. It collects security events, identifies suspicious activity, correlates alerts, maps threats to MITRE ATT&CK, and gives analysts a dashboard for investigating and responding to incidents.
