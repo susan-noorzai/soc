@@ -348,5 +348,17 @@ What I value most about SentinelSOC is that it connects software engineering wit
 
 I built this platform to develop hands-on experience across security engineering, backend systems, security automation, and defensive AI. I intend to continue improving it as I deepen my experience in these areas.
 
-**Author:** Susan Noorzai  
+## Author & Copyright
+
+Designed and developed by Susan Noorzai.
+
+Copyright © 2026–2027 Susan Noorzai.
+All rights reserved.
+
+SentinelSOC is an independent cybersecurity
+engineering portfolio project.
+
+Unauthorized reproduction, redistribution,
+or misrepresentation of authorship is prohibited,
+except as permitted by applicable law or license.  
 **Repository:** [github.com/susan-noorzai/soc](https://github.com/susan-noorzai/soc)
