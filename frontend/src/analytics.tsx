@@ -326,52 +326,104 @@ export function Mitre({
     revision,
   );
 
-  const counts: Record<string, number> = {};
+  const alerts = useResource(
+    "/api/v1/alerts",
+    revision,
+  );
 
-  for (const event of records(events.data) ?? []) {
-    if (!Array.isArray(event.mitre_techniques)) {
-      continue;
-    }
+  type TechniqueRow = {
+    technique: string;
+    name: string;
+    tactic: string;
+    event_records: number;
+    alert_records: number;
+  };
 
-    for (const technique of event.mitre_techniques) {
-      const details = object(technique);
-      const name =
-        typeof technique === "string"
-          ? technique
-          : String(
-              details.technique_id ??
-              details.id ??
-              details.name ??
-              "Unknown technique",
-            );
+  const counts = new Map<string, TechniqueRow>();
 
-      counts[name] = (counts[name] ?? 0) + 1;
+  const sources = [
+    ["event_records", records(events.data) ?? []],
+    ["alert_records", records(alerts.data) ?? []],
+  ] as const;
+
+  for (const [source, items] of sources) {
+    for (const record of items) {
+      if (!Array.isArray(record.mitre_techniques)) {
+        continue;
+      }
+
+      const seen = new Set<string>();
+
+      for (const technique of record.mitre_techniques) {
+        const details = object(technique);
+
+        const id =
+          typeof technique === "string"
+            ? technique.trim()
+            : String(
+                details.technique_id ??
+                details.id ??
+                details.name ??
+                "",
+              ).trim();
+
+        if (!id || seen.has(id)) {
+          continue;
+        }
+
+        seen.add(id);
+
+        const row = counts.get(id) ?? {
+          technique: id,
+          name: "",
+          tactic: "",
+          event_records: 0,
+          alert_records: 0,
+        };
+
+        if (typeof details.name === "string") {
+          row.name = details.name;
+        }
+
+        if (typeof details.tactic === "string") {
+          row.tactic = details.tactic;
+        }
+
+        row[source] += 1;
+        counts.set(id, row);
+      }
     }
   }
 
-  const techniques = Object.entries(counts)
-    .map(([technique, observations]) => ({
-      technique,
-      observations,
-    }))
+  const techniques = Array.from(counts.values())
     .sort(
-      (a, b) => b.observations - a.observations,
+      (a, b) =>
+        b.alert_records - a.alert_records ||
+        b.event_records - a.event_records ||
+        a.technique.localeCompare(b.technique),
     );
 
   return (
     <Panel title="Observed MITRE ATT&CK techniques">
       <p className="muted">
-        Technique references from loaded security events.
+        Technique references from loaded security events
+        and correlated alerts. Record counts do not
+        represent unique attacks.
       </p>
 
       <ResourceState resource={events}>
-        <DataTable
-          data={techniques}
-          preferred={[
-            "technique",
-            "observations",
-          ]}
-        />
+        <ResourceState resource={alerts}>
+          <DataTable
+            data={techniques}
+            preferred={[
+              "technique",
+              "name",
+              "tactic",
+              "event_records",
+              "alert_records",
+            ]}
+          />
+        </ResourceState>
       </ResourceState>
     </Panel>
   );
