@@ -1,7 +1,4 @@
 # SentinelSOC
-### SOC Overview
-
-![SOC Overview](screen/1.png)
 
 **A hands-on Security Operations Center platform for threat detection, investigation, and incident response.**
 
@@ -321,14 +318,14 @@ SentinelSOC is a functional cybersecurity laboratory, not a replacement for an e
 - External deployment would require additional vulnerability remediation, HTTPS, operational monitoring, scalability testing, and a formal security review.
 
 All simulations and response experiments should remain within systems that the operator owns or has explicit permission to test.
-## Application Screenshots
-
-The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
 
 ## Application Screenshots
 
 The following screenshots demonstrate SentinelSOC's capabilities within a controlled security laboratory environment.
 
+### SOC Overview
+
+![SOC Overview](screen/1.png)
 
 ### Security Monitoring and Investigation
 
@@ -348,6 +345,7 @@ The following screenshots demonstrate SentinelSOC's capabilities within a contro
 | ![SentinelSOC Dashboard](screen/12.png) | ![SentinelSOC Dashboard](screen/13.png) |
 | ![SentinelSOC Dashboard](screen/14.png) | ![SentinelSOC Dashboard](screen/15.png) |
 | ![SentinelSOC Dashboard](screen/16.png) | ![SentinelSOC Dashboard](screen/17.png) |
+
 ## About the project
 
 What I value most about SentinelSOC is that it connects software engineering with practical cybersecurity work. Building it helped me understand why a detection rule alone is not enough: security teams also need reliable event data, useful evidence, investigation workflows, access controls, and a safe way to respond.
